@@ -25,7 +25,7 @@ menu:
 # Code Blocks (代碼相關)
 # --------------------------------------
 
-highlight_theme: mac #  darker / pale night / light / ocean / mac / mac light / false
+highlight_theme: pale night #  darker / pale night / light / ocean / mac / mac light / false
 highlight_copy: true # copy button
 highlight_lang: true # show the code language
 highlight_shrink: false # true: shrink the code blocks / false: expand the code blocks | none: expand code blocks and hide the button
@@ -45,9 +45,9 @@ copy:
 #   icon: link || the description
 social:
   # 格式： 名称: 链接 || 图标类名 || 动画类名
-  Github: https://github.com/yourname || icon-github || faa-tada
-  B站: https://space.bilibili.com/12345678 || icon-bilibili || faa-tada
-  邮箱: mailto:you@example.com || icon-youxiang || faa-tada
+  Github: https://github.com/hshzspndd || icon-github || faa-tada
+  B站: https://space.bilibili.com/1820866341 || icon-bilibili || faa-tada
+  邮箱: hshzspndd@163.com || icon-youxiang || faa-tada
   # 微信: /assets/wechat-qr.webp || icon-weixin || faa-tada
   # RSS: /atom.xml || icon-RSS || faa-tada
 
@@ -108,7 +108,7 @@ favicon:
 
 # Avatar (頭像)
 avatar:
-  img: /assets/avatar.webp
+  img: /my/img/sys/avatar.webp
   effect: false
 
 # Disable all banner image
@@ -926,7 +926,7 @@ subtitle:
   source: false
   # 如果關閉打字效果，subtitle 只會顯示 sub 的第一行文字
   sub:
-    - "Welcome to DemoのTiny Home!🤣🤣🤣"
+    - "Welcome to HshzspnddのTiny Home!"
     - "Hope you have a nice day!🍭🍭🍭"
 
 # Loading Animation (加載動畫)
@@ -957,7 +957,7 @@ aside:
       enable: true
       icon: # fab fa-github
       text: Github主页
-      link: https://github.com/yourname
+      link: https://github.com/hshzspndd
   card_announcement:
     enable: true
     content: |
