@@ -132,15 +132,17 @@ theme: fomalhaut
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
-deploy:
-  - type: git
-    repository: https://github.com/yourname/yourname.github.io.git # 这个Github仓库用自动部署即可
-    branch: main
-  - type: baidu_url_submitter
-  # - type: git
-  #   #repo改为repo: git@域名:/var/repo/hexo.git
-  #   repo: git@127.0.0.1:/var/repo/hexo.git
-  #   branch: main
+## 注意：本站走 Vercel 自动构建（推 main 分支即触发），构建产物由 Vercel 生成。
+## 下方 git 部署已停用——它会把 public/ 推到 my-blog 的 main 分支，直接覆盖源码。
+# deploy:
+#   - type: git
+#     repository: https://github.com/yourname/yourname.github.io.git
+#     branch: main
+#   - type: baidu_url_submitter
+#   - type: git
+#     #repo改为repo: git@域名:/var/repo/hexo.git
+#     repo: git@127.0.0.1:/var/repo/hexo.git
+#     branch: main
 
 # hexo-algolia(匹配标题)
 # algolia:
