@@ -290,21 +290,21 @@
 @font-face {
   font-family: LXGW;
   /* 霞鹜文楷（LXGW WenKai）· SIL OFL 1.1 */
-  src: url(https://cdn.jsdelivr.net/npm/@fontsource/lxgw-wenkai-tc@5/files/lxgw-wenkai-tc-chinese-traditional-400-normal.woff2);
+  src: url(/fonts/lxgw-wenkai-tc-chinese-traditional-400-normal.woff2);
   font-display: swap;
 }
 
 @font-face {
   font-family: SourceHanSerif;
   /* 思源宋体（Noto Serif SC）· SIL OFL 1.1 */
-  src: url(https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/files/noto-serif-sc-chinese-simplified-400-normal.woff2);
+  src: url(/fonts/noto-serif-sc-chinese-simplified-400-normal.woff2);
   font-display: swap;
 }
 
 @font-face {
   font-family: LXGWNeoXiHei;
   /* 霞鹜新晰黑 → 同族思源黑体（Noto Sans SC）替代 · SIL OFL 1.1 */
-  src: url(https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/files/noto-sans-sc-chinese-simplified-400-normal.woff2);
+  src: url(/fonts/noto-sans-sc-chinese-simplified-400-normal.woff2);
   font-display: swap;
 }
 
@@ -315,21 +315,21 @@
 @font-face {
   font-family: JetBrainsMono;
   /* JetBrains Mono · SIL OFL 1.1 */
-  src: url(https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/files/jetbrains-mono-latin-400-normal.woff2);
+  src: url(/fonts/jetbrains-mono-latin-400-normal.woff2);
   font-display: swap;
 }
 
 @font-face {
   font-family: FiraCode;
   /* Fira Code · SIL OFL 1.1 */
-  src: url(https://cdn.jsdelivr.net/npm/@fontsource/fira-code@5/files/fira-code-latin-400-normal.woff2);
+  src: url(/fonts/fira-code-latin-400-normal.woff2);
   font-display: swap;
 }
 
 @font-face {
   font-family: SourceCodePro;
   /* Source Code Pro · SIL OFL 1.1 */
-  src: url(https://cdn.jsdelivr.net/npm/@fontsource/source-code-pro@5/files/source-code-pro-latin-400-normal.woff2);
+  src: url(/fonts/source-code-pro-latin-400-normal.woff2);
   font-display: swap;
 }
 

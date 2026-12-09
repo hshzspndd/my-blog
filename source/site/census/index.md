@@ -5,7 +5,7 @@ comments: false
 description: 网站访客统计看板：51LA 实时访客数据、GitHub 贡献日历，以及百度统计的访客地域分布、访问趋势与来源构成。
 ---
 
-<script defer data-pjax src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script defer data-pjax src="https://lib.baomitu.com/echarts/5.4.3/echarts.min.js"></script>
 <script defer data-pjax src="https://npm.elemecdn.com/echarts@4.9.0/map/js/china.js"></script>
 <script defer data-pjax src="/js/census.js"></script>
 <link rel="stylesheet" href="/css/census.css?v=20261004">

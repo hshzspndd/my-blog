@@ -1178,15 +1178,13 @@ inject:
     # - <meta name="referrer" content="no-referrer"/> # 禁止referrer：解决Vika图床出现403问题
     # - <link rel="stylesheet" href="/css/custom.css" media="defer" onload="this.media='all'"> # 常规css
     # 预连接：首屏 5 个外部域名，提前完成 DNS+TCP+TLS，省下每域 1 个 RTT
-    - <link rel="preconnect" href="https://registry.npmmirror.com">
-    - <link rel="preconnect" href="https://registry.npmmirror.com" crossorigin> # FontAwesome 字体走 CORS
+    - <link rel="preconnect" href="https://lib.baomitu.com">
     - <link rel="preconnect" href="https://npm.elemecdn.com">
-    - <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin> # 字体 / 图片走公共 CDN
     # 字体预加载：默认正文用霞鹜文楷，而它的 @font-face 写在 index.css 里，
     # 不 preload 的话浏览器要等 CSS 解析完才发现它，关键链就成了 首页 → index.css → 字体。
     # 注意：crossorigin 不能删 —— 字体按 CORS 模式取，少了它会被判定「凭据模式不匹配」而丢弃。
     # 回滚：删掉这一行即可。
-    - <link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/npm/@fontsource/lxgw-wenkai-tc@5/files/lxgw-wenkai-tc-chinese-traditional-400-normal.woff2" crossorigin>
+    - <link rel="preload" as="font" type="font/woff2" href="/fonts/lxgw-wenkai-tc-chinese-traditional-400-normal.woff2" crossorigin>
     - <link rel="preconnect" href="https://sdk.51.la">
     - <link rel="preconnect" href="https://sdk.51.la" crossorigin> # 灵雀监控走 CORS
     - <link rel="dns-prefetch" href="https://at.alicdn.com">
@@ -1323,11 +1321,11 @@ inject:
     - <script defer charset="UTF-8" id="LA_COLLECT" src="https://sdk.51.la/js-sdk-pro.min.js"></script> # 51la统计（+defer 解除阻塞）
     - <script defer src="https://sdk.51.la/perf/js-sdk-perf.min.js" crossorigin="anonymous"></script> # 灵雀监控（+defer 解除阻塞）
     - <script defer src="/js/51la.js"></script> # 统计
-    - <script src="https://registry.npmmirror.com/jquery/3.6.0/files/dist/jquery.min.js"></script> # jQuery
+    - <script src="/libs/jquery-3.6.0.min.js"></script> # jQuery
     - <script>window.jQuery || document.write('<script src="/js/jquery.min.js"><\/script>')</script> # jQuery 本地兜底（CDN 失效时不至于让 fomal.js 整个中断）
     # - <script async src="https://registry.npmmirror.com/vue/2.6.14/files/dist/vue.min.js"></script> # VUE（92KB，15 处 $notify 已由 /js/notify.js 承担，故移除）
     # - <script async src="https://registry.npmmirror.com/element-ui/2.15.7/files/lib/index.js"></script> # ElementUI（577KB，同上，已移除）
-    - <script async src="https://registry.npmmirror.com/clipboard/2.0.10/files/dist/clipboard.min.js"></script> # 分享按钮依赖
+    - <script async src="/libs/clipboard.min.js"></script> # 分享按钮依赖
     - <script async src="https://npm.elemecdn.com/pace-js@1.2.4/pace.min.js"></script> # 顶部进度条js
     - <script defer src="/js/winbox.bundle.min.js"></script> # winbox
     - <script async src="//at.alicdn.com/t/c/font_3586335_hsivh70x0fm.js"></script> # js图标引入1
@@ -1402,8 +1400,8 @@ CDN:
     # translate: https://cdn.tianli0.top/npm/js-heo@1.0.6/translate/tw_cn.js
     # local_search:
     # algolia_js:
-    algolia_search_v4: https://registry.npmmirror.com/algoliasearch/4.14.3/files/dist/algoliasearch-lite.umd.js
-    instantsearch_v4: https://registry.npmmirror.com/instantsearch.js/4.49.2/files/dist/instantsearch.production.min.js
+    algolia_search_v4: /libs/algolia/algoliasearch-lite.umd.js
+    instantsearch_v4: /libs/algolia/instantsearch.production.min.js
     pjax: https://lib.baomitu.com/pjax/0.2.8/pjax.min.js
     # gitalk: https://lf6-cdn-tos.bytecdntp.com/cdn/expire-1-M/gitalk/1.7.2/gitalk.min.js
     # gitalk_css: https://lf6-cdn-tos.bytecdntp.com/cdn/expire-1-M/gitalk/1.7.2/gitalk.min.css
@@ -1411,24 +1409,24 @@ CDN:
     # valine: https://lf3-cdn-tos.bytecdntp.com/cdn/expire-1-M/valine/1.4.16/Valine.min.js
     # disqusjs: https://lf3-cdn-tos.bytecdntp.com/cdn/expire-1-M/disqusjs/1.3.0/disqus.js
     # disqusjs_css: https://lf6-cdn-tos.bytecdntp.com/cdn/expire-1-M/disqusjs/1.3.0/disqusjs.css
-    twikoo: https://registry.npmmirror.com/twikoo/2.0.12/files/dist/twikoo.all.min.js
+    twikoo: /libs/twikoo/twikoo.all.min.js
     # waline_js: https://lf3-cdn-tos.bytecdntp.com/cdn/expire-1-M/waline/1.5.4/Waline.min.js
     # waline_css:
     # sharejs: https://lib.baomitu.com/social-share.js/1.0.16/js/social-share.min.js
     # sharejs_css: https://lib.baomitu.com/social-share.js/1.0.16/css/share.min.css
-    mathjax: https://registry.npmmirror.com/mathjax/3.2.2/files/es5/tex-mml-chtml.js # 修复：原默认走 cdnjs（国内被墙），36 个含公式的页面加载不出来
+    mathjax: https://lib.baomitu.com/mathjax/3.2.2/es5/tex-mml-chtml.js # 360 CDN，国内可达且带 CORS；npmmirror 带 Referer 会 403 盗链拦截
     # katex: https://lib.baomitu.com/KaTeX/latest/katex.min.css
     # katex_copytex:
     # mermaid:
     # canvas_ribbon:
     # canvas_fluttering_ribbon:
     # canvas_nest:
-    lazyload: https://registry.npmmirror.com/vanilla-lazyload/17.3.1/files/dist/lazyload.iife.min.js
-    instantpage: https://registry.npmmirror.com/instant.page/5.1.0/files/instantpage.js
-    typed: https://registry.npmmirror.com/typed.js/2.0.12/files/lib/typed.min.js
+    lazyload: /libs/lazyload.iife.min.js
+    instantpage: /libs/instantpage.js
+    typed: /libs/typed.min.js
     # pangu:
-    fancybox_css_v4: https://registry.npmmirror.com/@fancyapps/ui/4.0.31/files/dist/fancybox.css
-    fancybox_v4: https://registry.npmmirror.com/@fancyapps/ui/4.0.31/files/dist/fancybox.umd.js
+    fancybox_css_v4: /libs/fancybox/fancybox.css
+    fancybox_v4: /libs/fancybox/fancybox.umd.js
     # medium_zoom: https://lf6-cdn-tos.bytecdntp.com/cdn/expire-1-M/medium-zoom/1.0.6/medium-zoom.min.js
     # snackbar_css: https://lf3-cdn-tos.bytecdntp.com/cdn/expire-1-M/node-snackbar/0.1.16/snackbar.min.css
     # snackbar: https://lf6-cdn-tos.bytecdntp.com/cdn/expire-1-M/node-snackbar/0.1.16/snackbar.min.js
@@ -1436,11 +1434,11 @@ CDN:
     # fireworks:
     # click_heart:
     # ClickShowText:
-    fontawesomeV6: https://registry.npmmirror.com/@fortawesome/fontawesome-free/6.0.0/files/css/all.min.css
+    fontawesomeV6: /libs/fontawesome/css/all.min.css
     # flickr_justified_gallery_js: https://cdn.staticfile.org/flickr-justified-gallery/2.1.2/fjGallery.min.js
     # flickr_justified_gallery_css: https://cdn.staticfile.org/flickr-justified-gallery/2.1.2/fjGallery.min.css
-    aplayer_css: https://registry.npmmirror.com/aplayer/1.10.1/files/dist/APlayer.min.css
-    aplayer_js: https://registry.npmmirror.com/aplayer/1.10.1/files/dist/APlayer.min.js
+    aplayer_css: /libs/aplayer/APlayer.min.css
+    aplayer_js: /libs/aplayer/APlayer.min.js
     meting_js: https://npm.elemecdn.com/js-heo@1.0.12/metingjs/Meting.min.js
     # prismjs_js: https://cdn.tianli0.top/npm/prismjs@1.1.0/prism.js
     # prismjs_lineNumber_js: https://cdn.tianli0.top/npm/prismjs/plugins/line-numbers/prism-line-numbers.min.js
@@ -1542,7 +1540,7 @@ tag_plugins:
     placeholder: "/assets/coffee.png" #link_card标签默认的图标图片
   CDN:
     anima: https://npm.elemecdn.com/hexo-butterfly-tag-plugins-plus@latest/lib/assets/font-awesome-animation.min.css #动画标签anima的依赖
-    jquery: https://registry.npmmirror.com/jquery/3.6.3/files/dist/jquery.min.js #issues标签依赖
+    jquery: /libs/jquery-3.6.3.min.js #issues标签依赖
     issues: https://npm.elemecdn.com/hexo-butterfly-tag-plugins-plus@latest/lib/assets/issues.js #issues标签依赖
     carousel: https://npm.elemecdn.com/hexo-butterfly-tag-plugins-plus@latest/lib/assets/carousel-touch.js
     tag_plugins_css: https://npm.elemecdn.com/hexo-butterfly-tag-plugins-plus@latest/lib/tag_plugins.css
