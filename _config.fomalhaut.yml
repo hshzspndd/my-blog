@@ -1426,7 +1426,7 @@ CDN:
     typed: /libs/typed.min.js
     # pangu:
     fancybox_css_v4: /libs/fancybox/fancybox.css
-    fancybox_v4: /libs/fancybox/fancybox.umd.js
+    fancybox_v4: /libs/fancybox/fancybox.umd.min.js
     # medium_zoom: https://lf6-cdn-tos.bytecdntp.com/cdn/expire-1-M/medium-zoom/1.0.6/medium-zoom.min.js
     # snackbar_css: https://lf3-cdn-tos.bytecdntp.com/cdn/expire-1-M/node-snackbar/0.1.16/snackbar.min.css
     # snackbar: https://lf6-cdn-tos.bytecdntp.com/cdn/expire-1-M/node-snackbar/0.1.16/snackbar.min.js
