@@ -1183,6 +1183,7 @@ inject:
     # 不 preload 的话浏览器要等 CSS 解析完才发现它，关键链就成了 首页 → index.css → 字体。
     # 注意：crossorigin 不能删 —— 字体按 CORS 模式取，少了它会被判定「凭据模式不匹配」而丢弃。
     # 回滚：删掉这一行即可。
+    - <script src="/libs/lazyload.iife.min.js"></script> # 懒加载库必须作为真实 script 在 head 执行，主题注入到 .js-pjax 的那份不会运行
     - <link rel="preload" as="font" type="font/woff2" href="/fonts/lxgw-wenkai-tc-chinese-traditional-400-normal.woff2" crossorigin>
     - <link rel="preconnect" href="https://sdk.51.la">
     - <link rel="preconnect" href="https://sdk.51.la" crossorigin> # 灵雀监控走 CORS
