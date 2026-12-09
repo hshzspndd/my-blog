@@ -108,7 +108,7 @@ favicon:
 
 # Avatar (頭像)
 avatar:
-  img: /my/img/sys/avatar.webp
+  img: /source/my/img/sys/avatar.webp
   effect: false
 
 # Disable all banner image
