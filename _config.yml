@@ -171,7 +171,7 @@ algolia:
 # hexo-butterfly-swiper
 # see https://akilar.top/posts/8e1264d1/
 swiper:
-  enable: false # 开关（需要自建 gitcalendar 数据仓库，见 README「GitHub 贡献日历」）
+  enable: true # 开关（开启后文章 front-matter 加 swiper_index 才会进轮播，数字越大越靠前）
   priority: 1 #过滤器优先权
   enable_page: / # 应用页面
   timemode: date #date/updated
@@ -281,27 +281,15 @@ magnet:
   type: categories
   devide: 3
   display:
-    - name: 算法
-      display_name: 算法学习笔记
-      icon: 🍡
-    - name: 计算机基础
-      display_name: 计算机基础笔记
-      icon: 🍼
+    - name: 学习资料
+      display_name: 学习资料
+      icon: 📚
+    - name: 开始使用
+      display_name: 开始使用
+      icon: 🚀
     - name: 魔改教程
       display_name: 博客魔改教程
       icon: 🍉
-    - name: Java基础
-      display_name: Java基础笔记
-      icon: 🍟
-    - name: 数据库
-      display_name: 数据库笔记
-      icon: 🍨
-    # - name: 演示
-    #   display_name: 案例演示笔记
-    #   icon: 🍥
-    - name: 嵌入式知识点总结
-      display_name: 嵌入式知识总结
-      icon: 🧀
   color_setting:
     text_color: black # 文字默认颜色
     text_hover_color: white # 文字鼠标悬浮颜色
