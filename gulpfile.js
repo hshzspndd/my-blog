@@ -58,7 +58,26 @@ gulp.task('minify-html', () => {
     .pipe(gulp.dest('./public'))
 });
 
+// 生成 public/deploy.json：小站资讯卡时间条第三项「更新」读同源 /deploy.json 的 at。
+// 原方案由 .github/workflows/autodeploy.yml 在 gulp 之后写；本站改成 Vercel 构建，
+// 那条工作流没跑，于是 /deploy.json 一直 404、卡片只能退回显示 MM-DD。
+// 现在放在 gulp 最后一步写，Vercel 每次构建自动刷新。
+gulp.task('deploy-json', (done) => {
+  const fs = require('fs');
+  const path = require('path');
+  const dir = path.join(__dirname, 'public');
+  try {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'deploy.json'),
+      JSON.stringify({ at: new Date().toISOString(), by: 'gulp-deploy-json' }), 'utf8');
+  } catch (e) {
+    console.warn('[deploy-json] 写入失败：' + e.message);
+  }
+  done();
+});
+
 // 运行gulp命令时依次执行以下任务
-gulp.task('default', gulp.parallel(
-  'compress', 'minify-css', 'minify-html'
+gulp.task('default', gulp.series(
+  gulp.parallel('compress', 'minify-css', 'minify-html'),
+  'deploy-json'
 ))
