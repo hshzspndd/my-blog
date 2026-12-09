@@ -963,7 +963,6 @@ aside:
     content: |
       <div class="anno2">
         <div class="a-sect">
-          <div class="a-row a-flat"><span class="a-lb">关于这个模板</span></div>
           <p style="margin:.4em 0 0">咕咕嘎嘎</p>
         </div>
         <div class="a-sect">
