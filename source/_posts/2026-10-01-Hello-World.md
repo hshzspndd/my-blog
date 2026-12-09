@@ -5,7 +5,7 @@ categories:
 tags:
   - Hexo
   - Fomalhaut
-cover: 'https://picsum.photos/id/1044/1200/675'
+cover: '/assets/bg-forest.jpg'
 description: 这是一篇示例文章，顺手说明这套源码怎么改成你自己的站点。
 comments: true
 abbrlink: 8b9651a9
