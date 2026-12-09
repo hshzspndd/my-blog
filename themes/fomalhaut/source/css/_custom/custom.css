@@ -1767,7 +1767,7 @@ input#contrast:hover {
 
 /* heo 加载动画头像 */
 .loading-img {
-  background: url(/assets/avatar.webp)
+  background: url(/my/img/sys/avatar.webp)
     no-repeat center center;
   background-size: cover;
 }
