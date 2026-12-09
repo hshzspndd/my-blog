@@ -1566,9 +1566,8 @@ ai_chat:
   api_base: https://api.deepseek.com
   api_key: ''                  # 直接写 Key（不推荐，会进 git）
   api_key_file: .ai-chat-key   # 或从文件读；相对站点根目录
-  model: deepseek-chat    # 换模型只改这一行。deepseek-flash 是「思考型」模型：它先吐一大段 reasoning，
-                          # 这段也要算进 max_tokens；问它「代码写得怎样」这类需要琢磨的问题时，思考会把额度吃光、
-                          # 正文一个字都吐不出来（流正常结束但 finish_reason=length）。页面助手追求快而稳，用 chat。
+  model: deepseek-flash   # 换模型只改这一行。deepseek-chat 已于 2026-07-24 下线，再填它直接报模型不存在。
+                          # 现在可用：deepseek-flash（默认非思考，快而便宜）、deepseek-v4-pro（更强更贵）。页面助手用 flash。
   temperature: 0.7
   max_tokens: 8192            # 单次回复上限（含思考 token）。8192 是给「万一用回思考型模型」留的余量
   max_history: 12              # 每次带给模型的历史轮数（不含本页正文）
