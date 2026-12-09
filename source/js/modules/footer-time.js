@@ -46,8 +46,12 @@ function createtime() {
   1 == String(mnum).length && (mnum = "0" + mnum);
   var snum = Math.floor(rest / 1000) % 60;
   1 == String(snum).length && (snum = "0" + snum);
-  // 摸鱼牌子已移除：那两张 SVG（Fomalhaut-rest/work.svg）左侧标签写死为 Demo，无法改文字
+  // 摸鱼牌子：只显示状态文字（Demo 标签已从 SVG 里去掉）
+  var boardBadge = isRestDay(new Date())
+    ? `<img class='boardsign' src='/assets/badge/Fomalhaut-rest.svg' title='放假啦，光明正大地摸鱼~'>`
+    : `<img class='boardsign' src='/assets/badge/Fomalhaut-work.svg' title='上班偷偷摸鱼，别被发现~'>`;
   let currentTimeHtml =
+    boardBadge +
     `<br> <div style="font-size:13px;font-weight:bold">本站居然运行了 ${ynum} 年 ${dnum} 天 ${hnum} 小时 ${mnum} 分 ${snum} 秒 <i id="heartbeat" class='fas fa-heartbeat'></i> <br> 旅行者 1 号当前距离地球 ${dis} 千米，约为 ${unit} 个天文单位（信号单程需 ${lt}）🚀</div>`;
   document.getElementById("workboard") &&
     (document.getElementById("workboard").innerHTML = currentTimeHtml);
