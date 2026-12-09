@@ -1284,6 +1284,7 @@ inject:
     # 必须在主题 body 里的 inline subtitle 脚本之前执行，所以放 head 且不要加 defer。
     # 回滚：删掉下面两行即可（配置备份 bak/20261004-typewriter-smooth/before/_config.fomalhaut.yml）。
     - <script src="/js/inject/typewriter.js?v=20261004b"></script> # 改了脚本必须同步提 ?v=
+    - <script src="/js/inject/lazy-native.js?v=20261210a" defer></script> # 图片兜底：把 data-lazy-src 写回 src（主题那份懒加载在 .js-pjax 里不会执行）
     - <link rel="stylesheet" href="/css/typewriter.css?v=20261004">
     # ── 个人卡片右上角回形针（站点独立样式，不改主题源码）──────────────────────
     # source/css/paperclip.css：用作者卡 .card-info 的 ::after 画一枚内联 SVG 细长回形针（蓝白高光 + 浅蓝侧棱 + 两道黄白点缀），
