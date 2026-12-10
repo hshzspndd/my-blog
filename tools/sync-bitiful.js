@@ -5,8 +5,9 @@
  *
  * 性能策略：
  * - 桶内维护 _static-manifest.json，记录上次同步对象的 MD5、大小和元数据；
- *   未变化对象不再逐个 HEAD/PUT Bitiful，避免每次构建都串行打 46 个远程请求。
+ *   未变化对象不再逐个 HEAD/PUT Bitiful，避免每次构建都串行打几十个远程请求。
  * - 仅变更对象才 HEAD 校验，必要时 PUT；变更对象用小并发处理。
+ * - 删除候选来自清单中“上次同步存在、本次本地缺失”的 key，不再每次 List 整个桶。
  * - 远程删除仍只作用于 fonts/、my/img/、assets/ 三个前缀。
  *
  * Vercel 环境变量：
@@ -27,7 +28,6 @@ const {
   PutObjectCommand,
   HeadObjectCommand,
   GetObjectCommand,
-  ListObjectsV2Command,
   DeleteObjectsCommand,
 } = require('@aws-sdk/client-s3');
 
@@ -230,13 +230,11 @@ async function syncStaticAssets(options = {}) {
   let files = 0;
   const planned = [];
   const localAssets = [];
-  const localKeysByPrefix = new Map();
+  const localKeys = new Set();
 
   const collectStartedAt = Date.now();
   for (const prefix of SYNC_PREFIXES) {
     const localFiles = walkFiles(prefix.local, prefix.local);
-    const localKeys = new Set(localFiles.map((file) => `${prefix.key}/${file.relative}`));
-    localKeysByPrefix.set(prefix.key, localKeys);
 
     for (const file of localFiles) {
       const key = `${prefix.key}/${file.relative}`;
@@ -252,6 +250,7 @@ async function syncStaticAssets(options = {}) {
       };
 
       files += 1;
+      localKeys.add(key);
       planned.push({ key, bytes: asset.size, ...metadata });
       localAssets.push(asset);
     }
@@ -338,22 +337,9 @@ async function syncStaticAssets(options = {}) {
   const deleteCandidates = [];
   const pruneStartedAt = Date.now();
   if (PRUNE) {
-    for (const prefix of SYNC_PREFIXES) {
-      const localKeys = localKeysByPrefix.get(prefix.key);
-      let continuationToken;
-      do {
-        const list = await client.send(
-          new ListObjectsV2Command({
-            Bucket: BUCKET,
-            Prefix: `${prefix.key}/`,
-            ContinuationToken: continuationToken,
-          })
-        );
-        for (const object of list.Contents || []) {
-          if (!localKeys.has(object.Key)) deleteCandidates.push(object.Key);
-        }
-        continuationToken = list.NextContinuationToken;
-      } while (continuationToken);
+    for (const key of Object.keys(manifest.objects || {})) {
+      const isManagedPrefix = SYNC_PREFIXES.some((prefix) => key.startsWith(`${prefix.key}/`));
+      if (!localKeys.has(key) && isManagedPrefix) deleteCandidates.push(key);
     }
 
     if (deleteCandidates.length) {
@@ -374,31 +360,35 @@ async function syncStaticAssets(options = {}) {
   }
   timing.prune = Date.now() - pruneStartedAt;
 
+  const previousObjects = manifest.objects || {};
+  const manifestChanged = JSON.stringify(manifestObjects) !== JSON.stringify(previousObjects);
   const manifestPutStartedAt = Date.now();
-  const manifestBody = Buffer.from(
-    JSON.stringify(
-      {
-        version: 1,
-        bucket: BUCKET,
-        updatedAt: new Date().toISOString(),
-        objects: manifestObjects,
-      },
-      null,
-      2
-    ),
-    'utf8'
-  );
-  await client.send(
-    new PutObjectCommand({
-      Bucket: BUCKET,
-      Key: MANIFEST_KEY,
-      Body: manifestBody,
-      ContentType: MANIFEST_CONTENT_TYPE,
-      CacheControl: MANIFEST_CACHE_CONTROL,
-      ContentDisposition: 'inline',
-      ContentMD5: md5Base64(manifestBody),
-    })
-  );
+  if (manifestChanged) {
+    const manifestBody = Buffer.from(
+      JSON.stringify(
+        {
+          version: 1,
+          bucket: BUCKET,
+          updatedAt: new Date().toISOString(),
+          objects: manifestObjects,
+        },
+        null,
+        2
+      ),
+      'utf8'
+    );
+    await client.send(
+      new PutObjectCommand({
+        Bucket: BUCKET,
+        Key: MANIFEST_KEY,
+        Body: manifestBody,
+        ContentType: MANIFEST_CONTENT_TYPE,
+        CacheControl: MANIFEST_CACHE_CONTROL,
+        ContentDisposition: 'inline',
+        ContentMD5: md5Base64(manifestBody),
+      })
+    );
+  }
   timing.manifestPut = Date.now() - manifestPutStartedAt;
   timing.total = Date.now() - startedAt;
 
@@ -414,6 +404,7 @@ async function syncStaticAssets(options = {}) {
     deleteCandidates,
     prune: PRUNE,
     timing,
+    manifestChanged,
     manifestKeys: Object.keys(manifestObjects).length,
   };
 }
@@ -442,7 +433,7 @@ if (require.main === module) {
       const t = result.timing || {};
       console.log(
         `[sync-bitiful] 完成：上传 ${result.uploaded}，跳过 ${result.skipped}，删除 ${result.deleted}，共 ${result.files}；` +
-        `清单 ${result.manifestKeys} 项；耗时 ${t.total || 0}ms（收集 ${t.collect || 0}，远程 ${t.remote || 0}，清理 ${t.prune || 0}，清单 ${t.manifestPut || 0}）。` +
+        `清单 ${result.manifestKeys} 项${result.manifestChanged ? '，已更新' : '，未变更'}；耗时 ${t.total || 0}ms（收集 ${t.collect || 0}，远程 ${t.remote || 0}，清理 ${t.prune || 0}，清单 ${t.manifestPut || 0}）。` +
         (result.deleteCandidates.length && !result.prune ? ` 待删除 ${result.deleteCandidates.length} 个（BITIFUL_PRUNE 未启用）。` : '')
       );
     })
