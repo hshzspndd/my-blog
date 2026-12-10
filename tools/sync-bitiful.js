@@ -8,6 +8,7 @@
  *   BITIFUL_BUCKET         可选，默认 hshz-blog-static
  *   BITIFUL_ENDPOINT       可选，默认 https://s3.bitiful.net
  *   BITIFUL_REGION         可选，默认 cn-east-1
+ *   BITIFUL_PRUNE          可选，1/true/yes 时删除桶内对应前缀下已不存在的本地对象
  */
 
 const fs = require('fs');
@@ -18,12 +19,14 @@ const {
   PutObjectCommand,
   HeadObjectCommand,
   ListObjectsV2Command,
+  DeleteObjectsCommand,
 } = require('@aws-sdk/client-s3');
 
 const BASE = path.join(__dirname, '..');
 const BUCKET = process.env.BITIFUL_BUCKET || 'hshz-blog-static';
 const ENDPOINT = process.env.BITIFUL_ENDPOINT || 'https://s3.bitiful.net';
 const REGION = process.env.BITIFUL_REGION || 'cn-east-1';
+const PRUNE = ['1', 'true', 'yes'].includes(String(process.env.BITIFUL_PRUNE || '').toLowerCase());
 
 const SYNC_PREFIXES = [
   {
@@ -112,16 +115,31 @@ async function syncStaticAssets(options = {}) {
     : null;
 
   if (!configured && !dryRun) {
-    return { configured: false, dryRun, bucket: BUCKET, files: 0, uploaded: 0, skipped: 0, planned: [] };
+    return {
+      configured: false,
+      dryRun,
+      bucket: BUCKET,
+      files: 0,
+      uploaded: 0,
+      skipped: 0,
+      deleted: 0,
+      planned: [],
+      deleteCandidates: [],
+    };
   }
 
   let uploaded = 0;
   let skipped = 0;
+  let deleted = 0;
   let files = 0;
   const planned = [];
+  const localKeysByPrefix = new Map();
 
   for (const prefix of SYNC_PREFIXES) {
     const localFiles = walkFiles(prefix.local, prefix.local);
+    const localKeys = new Set(localFiles.map((file) => `${prefix.key}/${file.relative}`));
+    localKeysByPrefix.set(prefix.key, localKeys);
+
     for (const file of localFiles) {
       const key = `${prefix.key}/${file.relative}`;
       const body = fs.readFileSync(file.fullPath);
@@ -171,7 +189,44 @@ async function syncStaticAssets(options = {}) {
     }
   }
 
-  return { configured, dryRun, bucket: BUCKET, files, uploaded, skipped, planned };
+  const deleteCandidates = [];
+  if (configured) {
+    for (const prefix of SYNC_PREFIXES) {
+      const localKeys = localKeysByPrefix.get(prefix.key);
+      let continuationToken;
+      do {
+        const list = await client.send(
+          new ListObjectsV2Command({
+            Bucket: BUCKET,
+            Prefix: `${prefix.key}/`,
+            ContinuationToken: continuationToken,
+          })
+        );
+        for (const object of list.Contents || []) {
+          if (!localKeys.has(object.Key)) deleteCandidates.push(object.Key);
+        }
+        continuationToken = list.NextContinuationToken;
+      } while (continuationToken);
+    }
+  }
+
+  if (deleteCandidates.length && PRUNE) {
+    for (let i = 0; i < deleteCandidates.length; i += 1000) {
+      const batch = deleteCandidates.slice(i, i + 1000);
+      await client.send(
+        new DeleteObjectsCommand({
+          Bucket: BUCKET,
+          Delete: {
+            Quiet: true,
+            Objects: batch.map((Key) => ({ Key })),
+          },
+        })
+      );
+      deleted += batch.length;
+    }
+  }
+
+  return { configured, dryRun, bucket: BUCKET, files, uploaded, skipped, deleted, planned, deleteCandidates, prune: PRUNE };
 }
 
 if (require.main === module) {
@@ -183,13 +238,20 @@ if (require.main === module) {
         if (!dryRun) return;
       }
       if (dryRun) {
-        console.log(`[sync-bitiful] dry-run：计划 ${result.files} 个文件，bucket=${result.bucket}`);
+        console.log(`[sync-bitiful] dry-run：计划 ${result.files} 个文件，bucket=${result.bucket}，prune=${result.prune}`);
         for (const item of result.planned) {
           console.log(`  ${item.key} (${item.bytes} bytes, ${item.ContentType})`);
         }
+        if (result.deleteCandidates.length) {
+          console.log(`  将删除 ${result.deleteCandidates.length} 个远程对象：`);
+          for (const key of result.deleteCandidates) console.log(`    - ${key}`);
+        }
         return;
       }
-      console.log(`[sync-bitiful] 完成：上传 ${result.uploaded}，未变化跳过 ${result.skipped}，共 ${result.files}。`);
+      console.log(
+        `[sync-bitiful] 完成：上传 ${result.uploaded}，未变化跳过 ${result.skipped}，远程删除 ${result.deleted}，共 ${result.files}。` +
+        (result.deleteCandidates.length && !result.prune ? ` 待删除 ${result.deleteCandidates.length} 个（BITIFUL_PRUNE 未启用）。` : '')
+      );
     })
     .catch((error) => {
       console.error('[sync-bitiful] 失败：', error.message);

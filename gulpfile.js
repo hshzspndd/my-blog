@@ -65,7 +65,10 @@ gulp.task('sync-bitiful', async () => {
     return;
   }
   const result = await syncBitiful.syncStaticAssets();
-  console.log(`[sync-bitiful] 上传 ${result.uploaded}，跳过 ${result.skipped}，共 ${result.files}。`);
+  console.log(
+    `[sync-bitiful] 上传 ${result.uploaded}，跳过 ${result.skipped}，删除 ${result.deleted}，共 ${result.files}。` +
+    (result.deleteCandidates.length && !result.prune ? ` 待删除 ${result.deleteCandidates.length} 个（BITIFUL_PRUNE 未启用）。` : '')
+  );
 });
 
 // 把构建产物里的 /fonts/、/my/img/、/assets/ 改写到 _config.yml 的 static_cdn。
