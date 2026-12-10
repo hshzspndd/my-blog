@@ -1348,7 +1348,7 @@ inject:
     - <script defer src="/js/modules/snow.js?v=20261010-snow1"></script> # 自然雪片与底部薄积雪
     - <script defer src="/js/modules/effects.js?v=20261010-snow1"></script> # 星空/表情放大
     - <script defer src="/js/modules/reading.js?v=20261015-fps2"></script> # 阅读进度条/FPS
-    - <script defer src="/js/modules/nav.js?v=20261005-scroll1"></script> # 导航栏标题/首屏欢迎语/随便逛逛/分享
+    - <script defer src="/js/modules/nav.js?v=20261210-perf1"></script> # 导航栏标题/首屏欢迎语/随便逛逛/分享
     - <script defer src="/js/modules/cursor.js?v=20261015-fps2"></script> # 小猫咪/右键菜单/听话鼠标
     - <script defer src="/js/modules/footer-time.js?v=20261006"></script> # 页脚计时器
     - <script defer src="/js/modules/appearance-fonts.js?v=20261010-preview1"></script> # 字体共用预览与加载保护

@@ -318,7 +318,7 @@ test('navigation enhancement is CSS-only; existing scroll title handler is the o
   const scripts = [...config.inject.head, ...config.inject.bottom].map(String).filter(item => /<script\b/i.test(item));
   const related = scripts.filter(item => /src=["'][^"']*\/(?:[^/"']*(?:nav|scroll)[^/"']*)\.js(?:[?"'])/i.test(item));
   assert.deepEqual(related, [
-    '<script defer src="/js/modules/nav.js?v=20261005-scroll1"></script>',
+    '<script defer src="/js/modules/nav.js?v=20261210-perf1"></script>',
     '<script src="/js/inject/scroll-gap-fix.js?v=20261011"></script>'
   ], 'no new navigation/scroll script injection; retain the two existing modules');
   for (const script of scripts.filter(item => !/\bsrc\s*=/i.test(item))) {

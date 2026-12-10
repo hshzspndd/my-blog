@@ -72,22 +72,24 @@ function scrollToTop() {
 // 用腾讯位置服务按访客 IP 粗略定位（侧栏「欢迎信息」卡片）
 // ⚠️ 需要你自己的 Key：到 https://lbs.qq.com/ 申请「WebService API」Key，替换下面的 YOUR_TENCENT_MAP_KEY。
 //    Key 是明文下发到浏览器的，务必在控制台把它限制到你的域名，避免配额被盗用。
-//    不想要这个功能：删掉本段 $.ajax 即可，卡片会停在「欢迎信息正在加载中...」。
-//get请求
-$.ajax({
-  type: 'get',
-  url: 'https://apis.map.qq.com/ws/location/v1/ip',
-  data: {
-    key: 'YOUR_TENCENT_MAP_KEY',
-    output: 'jsonp',
-  },
-  dataType: 'jsonp',
-  success: function (res) {
-    ipLoacation = res;
-    //数据回来后立刻渲染：接口慢于 window.onload 时，原先这段欢迎信息会一直空着
-    showWelcome();
-  }
-})
+var ipLoacation = null;
+const TENCENT_MAP_KEY = 'YOUR_TENCENT_MAP_KEY';
+if (TENCENT_MAP_KEY && !TENCENT_MAP_KEY.startsWith('YOUR_')) {
+  $.ajax({
+    type: 'get',
+    url: 'https://apis.map.qq.com/ws/location/v1/ip',
+    data: {
+      key: TENCENT_MAP_KEY,
+      output: 'jsonp',
+    },
+    dataType: 'jsonp',
+    success: function (res) {
+      ipLoacation = res;
+      //数据回来后立刻渲染：接口慢于 window.onload 时，原先这段欢迎信息会一直空着
+      showWelcome();
+    }
+  });
+}
 function getDistance(e1, n1, e2, n2) {
   const R = 6371
   const { sin, cos, asin, PI, hypot } = Math
@@ -114,11 +116,27 @@ function showWelcomeLoading() {
   }
 }
 
+function showWelcomeFallback() {
+  let hour = new Date().getHours();
+  let timeChange;
+  if (hour >= 5 && hour < 11) timeChange = '上午好';
+  else if (hour >= 11 && hour < 13) timeChange = '中午好';
+  else if (hour >= 13 && hour < 18) timeChange = '下午好';
+  else if (hour >= 18 && hour < 24) timeChange = '晚上好';
+  else timeChange = '夜深了';
+  try {
+    let el = document.getElementById('welcome-info');
+    if (el) el.innerHTML = `<b><center>${timeChange}，欢迎来到我的小站 🐟</center></b>`;
+  } catch (err) {
+    // console.log("Pjax无法获取#welcome-info元素🙄🙄🙄")
+  }
+}
+
 function showWelcome() {
 
-  //数据还没回来（接口慢或被拦截）就先显示加载提示
+  //没有配置可用定位 Key 时，不发无效 JSONP，直接给静态时间问候
   if (!ipLoacation || !ipLoacation.result || !ipLoacation.result.location) {
-    showWelcomeLoading();
+    showWelcomeFallback();
     return;
   }
 
