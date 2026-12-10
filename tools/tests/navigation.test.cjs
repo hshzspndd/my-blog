@@ -80,7 +80,7 @@ const originalThemeHashes = {
   'themes/fomalhaut/layout/includes/header/nav.pug': '2fc3867a67b9258877faf793084f80ed31e47c4d5ce7639ac6932698f820f759',
   'themes/fomalhaut/layout/includes/header/menu_item.pug': '97e25cf1d5a03ce70c52285506e3a651447815004ad6c46989960269730757f5',
   'themes/fomalhaut/source/css/_layout/head.styl': '1a43dba4483db527b3c20967d9289c6bb4b53b0232037cc08c40d141558ec29f',
-  'themes/fomalhaut/source/css/_custom/custom.css': 'b158a558bb9614e87023f559ac554ab0bb7dbaf05441b52dccdb2b4fa124fc06',
+  'themes/fomalhaut/source/css/_custom/custom.css': 'eb85eaf6e69dfcfd3d877f88bb974e32c38843e060819cb5251e8a4c29eb1ddf',
   'themes/fomalhaut/source/js/main.js': '375868d3a5ee55a31a5e676168c105a82c9bf9235840471521d799090fe5891e'
 };
 

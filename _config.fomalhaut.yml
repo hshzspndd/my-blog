@@ -1352,7 +1352,7 @@ inject:
     - <script defer src="/js/modules/cursor.js?v=20261015-fps2"></script> # 小猫咪/右键菜单/听话鼠标
     - <script defer src="/js/modules/footer-time.js?v=20261006"></script> # 页脚计时器
     - <script defer src="/js/modules/appearance-fonts.js?v=20261010-preview1"></script> # 字体共用预览与加载保护
-    - <script defer src="/js/modules/appearance-backgrounds.js?v=20261011-bgflash1"></script> # 背景图库/预览与加载保护
+    - <script defer src="/js/modules/appearance-backgrounds.js?v=20261210-bg1"></script> # 背景图库/预览与加载保护
     - <script defer src="/js/modules/fireflies.js?v=20261010-fireflies1"></script> # 萤火虫微光（默认关闭，低密度）
     - <script defer src="/js/modules/ripple.js?v=20261014-ripple1"></script> # 点击涟漪（第 4 个互动挂件，默认关闭，跟随主题色）
     - <script defer src="/js/modules/settings.js?v=20261015-custom1"></script> # 美化模块（右下角齿轮设置面板，最大的一块）

@@ -371,6 +371,11 @@ function previewCustomBackground() {
 function applyCustomBackground() {
   var draft=apBackgroundState.draft;
   if(!draft || !draft.url) { invalidateCustomBackground(); return Promise.resolve(false); }
+  // 链接草稿必须和当前输入框一致：字段被悄悄改掉时不应用未验证的草稿；本地上传没有链接字段，豁免。
+  var field=appearanceBackgroundElement('pic-link');
+  if(!draft.isFile && field && field.value && field.value !== draft.field) {
+    invalidateCustomBackground(); return Promise.resolve(false);
+  }
   var parsed=appearanceBackgroundParse(draft.url);
   if(!parsed) { invalidateCustomBackground(); return Promise.resolve(false); }
   // Already probed: no second network validation and no TOCTOU field read in a later callback.

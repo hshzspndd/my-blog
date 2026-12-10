@@ -539,7 +539,7 @@ npx hexo clean && npx hexo generate && npx gulp
 | `modules/fireflies.js` | 萤火虫微光：纯 CSS 呼吸与慢漂，不需要 canvas / rAF / 轮询，桌面 14 只 / ≤600px 8 只，默认关闭、与雪花互斥 |
 | `modules/ripple.js` | 点击涟漪：按下位置 1 个爆发节点 + 两圈同心水纹，700ms 后回收、同时最多 6 枚，默认关闭 |
 | `modules/appearance-fonts.js` | 字体预览面板（阅读 5 / 个性 3 / 代码 4）：`document.fonts.load` + 12 秒超时 + 最新请求胜，失败不写偏好 |
-| `modules/appearance-backgrounds.js` | 背景预览面板（32 壁纸 + 8 渐变 + 7 纯色 + 8 在线接口）：打开分类才赋 `src`，切换走 `Image` 预加载 + token 取消 |
+| `modules/appearance-backgrounds.js` | 背景预览面板（4 张本地预设 + 8 渐变 + 7 纯色 + 6 在线接口，支持本地上传图片压缩后应用）：打开分类才赋 `src`，切换走 `Image` 预加载 + token 取消 |
 | `modules/cursor.js` | 鼠标相关：右键菜单、小猫咪、听话鼠标 |
 | `modules/shell.js` | 站点「外壳」行为：快捷键、夜间动画、标题恶搞、搜索框、手机滚动条 |
 | `modules/settings.js` | **美化设置面板**（Winbox）：卡片不透明度 / 背景滤镜 / 氛围特效 / 互动挂件 / 布局与部件 / 主题色 / 字体 / 背景（字体与背景两节的面板由 `modules/appearance-*.js` 生成） |

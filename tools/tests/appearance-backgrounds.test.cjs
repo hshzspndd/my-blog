@@ -6,7 +6,9 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.resolve(__dirname, '../..');
 const modulePath = path.join(root, 'source/js/modules/appearance-backgrounds.js');
+const settingsPath = path.join(root, 'source/js/modules/settings.js');
 const code = fs.readFileSync(modulePath, 'utf8');
+const settingsCode = fs.readFileSync(settingsPath, 'utf8');
 // Independent original template, API declarations and setters copied from the pre-change snapshot.
 // Provenance: bak/20261010-appearance-preview/before/source/js/modules/settings.js.
 // Intentionally embedded so tests work in a clean checkout; never generated from the implementation.
@@ -162,7 +164,7 @@ const legacy = [
   "}"
 ].join('\n');
 const legacyPanel = legacy.slice(legacy.indexOf('<h2>四、背景设置</h2>'), legacy.indexOf('<h2>五、'));
-const apiIds = ['bingDayBg','bingHistoryBg','EEEDog','seovx','picsum','waiBizhi','btstu','unsplash'];
+const apiIds = ['bingDayBg','bingHistoryBg','EEEDog','waiBizhi','btstu','unsplash'];
 const decode = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
 class Element {
   constructor(tag, document) { this.tagName=tag.toUpperCase();this.document=document;this.attributes={};this.children=[];this.style={};this.hidden=false;this.disabled=false;this.value='';this._text=''; }
@@ -223,8 +225,8 @@ function harness(initial={}, environment={}) {
     localStorage:{getItem:k=>storage.get(k)??null,setItem(k,v){storage.set(k,String(v));writes.push([k,String(v)]);},removeItem:k=>storage.delete(k)},
     setTimeout(fn,ms){const id=++nextTimer;timers.set(id,{fn,due:clock+ms});return id;},clearTimeout:id=>timers.delete(id)});
   vm.runInContext(code,ctx,{filename:modulePath});
-  // Use real setters from the independent legacy source, not reimplemented mocks.
-  vm.runInContext(['resetBg_','setBg'].map(name=>legacy.match(new RegExp('function '+name+'\\([^)]*\\) \\{[\\s\\S]*?\\n\\}'))[0]).join('\n'),ctx);
+  // Use the real reset/set background functions from settings.js, not the stale legacy snapshot.
+  vm.runInContext(['resetBg_','setBg'].map(name=>settingsCode.match(new RegExp('function '+name+'\\([^)]*\\) \\{[\\s\\S]*?\\n\\}'))[0]).join('\n'),ctx);
   const installApis=()=>vm.runInContext(apiIds.map(id=>legacy.match(new RegExp('^let '+id+' = .*;$','m'))[0]).join('\n'),ctx);
   const mount=()=>document.mount(ctx.appearanceBackgroundMarkup());
   const advance=ms=>{clock+=ms;for(const [id,t] of Array.from(timers)){if(t.due<=clock){timers.delete(id);t.fn();}}};
@@ -239,16 +241,20 @@ test('classic module does not access DOM, images, storage or lexical API values 
   assert.equal(h.ctx.appearanceBackgroundApiValue('bingDayBg'),'url(https://example.com/runtime.jpg)');
 });
 
-test('catalog exactly preserves legacy thumbnail/full URLs, colors, gradients, and runtime APIs',()=>{
+test('catalog keeps local images, preserved gradients/solids, and retained runtime APIs',()=>{
   const h=harness();h.installApis();
-  const expectedImages=Array.from(legacyPanel.matchAll(/background-image:url\(([^)]+)\).*onclick="changeBg\('([^']+)'\)/g),m=>({thumb:m[1],value:m[2]}));
+  const expectedImages=[
+    {id:'local-day',name:'白天海岸',thumb:'/assets/bg-day.jpg',value:'url("/assets/bg-day.jpg")'},
+    {id:'local-night',name:'夜晚海平线',thumb:'/assets/bg-night.jpg',value:'url("/assets/bg-night.jpg")'},
+    {id:'local-forest',name:'森林瀑布',thumb:'/assets/bg-forest.jpg',value:'url("/assets/bg-forest.jpg")'},
+    {id:'local-voyager',name:'旅行者号',thumb:'/box/astronomy/img/voyager-spacecraft.png',value:'url("/box/astronomy/img/voyager-spacecraft.png")'}
+  ];
+  assert.deepEqual(plain(h.ctx.AP_BACKGROUND_CATALOG.filter(x=>x.kind==='image').map(({id,name,thumb,value})=>({id,name,thumb,value}))),expectedImages);
   const expectedColors=Array.from(legacyPanel.matchAll(/onclick="changeBg\('((?:linear-gradient|#)[^']+)'\)/g),m=>m[1]);
-  assert.equal(expectedImages.length,32);assert.equal(expectedColors.length,15);
-  assert.deepEqual(plain(h.ctx.AP_BACKGROUND_CATALOG.filter(x=>x.kind==='image').map(({thumb,value})=>({thumb,value}))),expectedImages);
+  assert.equal(expectedColors.length,15);
   assert.deepEqual(plain(h.ctx.AP_BACKGROUND_CATALOG.filter(x=>x.kind!=='image').map(x=>x.value)),expectedColors);
-  const expectedApiIds=Array.from(legacyPanel.matchAll(/onclick="changeBg\('\$\{(\w+)\}'\)/g),m=>m[1]);
-  assert.deepEqual(plain(h.ctx.AP_BACKGROUND_APIS.map(x=>x.id)),expectedApiIds);
-  for(const id of expectedApiIds)assert.equal(h.ctx.appearanceBackgroundApiValue(id),legacy.match(new RegExp('^let '+id+' = "([^"]+)";','m'))[1]);
+  assert.deepEqual(plain(h.ctx.AP_BACKGROUND_APIS.map(x=>x.id)),apiIds);
+  for(const id of apiIds)assert.equal(h.ctx.appearanceBackgroundApiValue(id),legacy.match(new RegExp('^let '+id+' = "([^"]+)";','m'))[1]);
 });
 
 test('markup has empty lazy wallpaper grids and accessible real tabs, with no API image loads',()=>{
@@ -256,7 +262,7 @@ test('markup has empty lazy wallpaper grids and accessible real tabs, with no AP
   assert.doesNotMatch(html,/<img|background-image|w=400|bing.biturl.top/);
   assert.match(html,/<details/);assert.match(html,/动态链接刷新可能返回不同图片/);
   h.mount();const panel=h.document.ids.get('ap-background-panel');
-  assert.equal(panel.querySelectorAll('[data-ap-bg-main]').length,3);assert.equal(panel.querySelectorAll('[data-ap-bg-category]').length,4);
+  assert.equal(panel.querySelectorAll('[data-ap-bg-main]').length,3);assert.equal(panel.querySelectorAll('[data-ap-bg-category]').length,2);
   for(const button of [...panel.querySelectorAll('[data-ap-bg-main]'),...panel.querySelectorAll('[data-ap-bg-category]')]){
     assert.equal(button.tagName,'BUTTON');assert.ok(h.document.ids.has(button.getAttribute('aria-controls')));assert.ok(['true','false'].includes(button.getAttribute('aria-pressed')));
   }
@@ -265,13 +271,15 @@ test('markup has empty lazy wallpaper grids and accessible real tabs, with no AP
 
 test('init only populates visible initial category, then categories load on demand once',()=>{
   const h=harness();h.mount();h.ctx.initAppearanceBackgrounds();
-  assert.equal(h.document.ids.get('ap-bg-category-anime').children.length,8);
-  for(const name of ['landscape','pets','mobile'])assert.equal(h.document.ids.get('ap-bg-category-'+name).children.length,0);
-  assert.equal(h.images.length,0);assert.equal(h.document.imageSources.filter(s=>s.includes('w=400')).length,8);
-  h.ctx.showAppearanceBackgroundCategory('mobile');assert.equal(h.document.ids.get('ap-bg-category-anime').hidden,true);
-  assert.equal(h.document.ids.get('ap-bg-category-mobile').hidden,false);assert.equal(h.document.ids.get('ap-bg-category-mobile').children.length,8);
-  const count=h.document.imageSources.length;h.ctx.showAppearanceBackgroundCategory('mobile');assert.equal(h.document.imageSources.length,count);
+  const thumbs=id=>h.document.ids.get('ap-bg-category-'+id).children.map(b=>b.querySelector('img').src);
+  assert.deepEqual(thumbs('anime'),['/assets/bg-day.jpg','/assets/bg-night.jpg']);
+  assert.equal(h.document.ids.get('ap-bg-category-landscape').children.length,0);
+  assert.equal(h.images.length,0);
+  h.ctx.showAppearanceBackgroundCategory('landscape');assert.equal(h.document.ids.get('ap-bg-category-anime').hidden,true);
+  assert.equal(h.document.ids.get('ap-bg-category-landscape').hidden,false);assert.deepEqual(thumbs('landscape'),['/assets/bg-forest.jpg','/box/astronomy/img/voyager-spacecraft.png']);
+  const count=h.document.imageSources.length;h.ctx.showAppearanceBackgroundCategory('landscape');assert.equal(h.document.imageSources.length,count);
   h.ctx.showAppearanceBackgroundTab('custom');assert.equal(h.document.ids.get('ap-bg-main-wallpaper').hidden,true);
+  h.ctx.showAppearanceBackgroundCategory('mobile');
 });
 
 test('latest wins even when an old captured onload fires after cancellation',async()=>{
@@ -304,14 +312,18 @@ test('error and timeout retain CSS/storage, expose retry, and detach handlers/sr
 
 test('default restore preserves all four mode URLs without creating thumbnail Images on homepage',async()=>{
   const h=harness();assert.equal(await h.ctx.restoreAppearanceBackground(),true);
-  for(const name of ['home_bg.webp','dark_mode.webp?w=1920&fmt=webp&q=86','snow.webp','mb8.webp'])assert.ok(h.bg().includes(name));
+  for(const name of ['/assets/bg-day.jpg','/assets/bg-night.jpg'])assert.ok(h.bg().includes(name));
+  assert.equal((h.bg().match(/bg-day\.jpg/g)||[]).length,2);
+  assert.equal((h.bg().match(/bg-night\.jpg/g)||[]).length,2);
   assert.equal(h.images.length,0);assert.equal(h.document.imageSources.length,0);assert.equal(h.storage.get('blogbg'),'default');
 });
 
-test('failed legacy HTTP restore keeps preference and displays default with no selected stale wallpaper',async()=>{
+test('failed legacy HTTP restore keeps preference and falls back to default with no selected stale wallpaper',async()=>{
   const saved='url(http://example.com/legacy.jpg)',h=harness({blogbg:saved});h.mount();h.ctx.initAppearanceBackgrounds();
-  const restore=h.ctx.restoreAppearanceBackground();assert.match(h.bg(),/home_bg.webp/);assert.equal(h.document.ids.get('ap-bg-current-name').textContent,'默认背景');
+  const restore=h.ctx.restoreAppearanceBackground();
+  assert.match(h.bg(),/example\.com\/legacy\.jpg/);
   h.images[0].error();assert.equal(await restore,false);assert.equal(h.storage.get('blogbg'),saved);assert.equal(h.ctx.apBackgroundState.current,'default');
+  assert.equal(h.document.ids.get('ap-bg-current-name').textContent,'默认背景');
   assert.equal(h.document.ids.get('ap-background-panel').querySelectorAll('[data-ap-bg-id]').some(b=>b.getAttribute('aria-pressed')==='true'),false);
   const retry=h.ctx.retryAppearanceBackground();h.images[1].load();assert.equal(await retry,true);assert.match(h.bg(),/http:\/\/example.com/);assert.equal(h.storage.get('blogbg'),saved);
 });
@@ -356,9 +368,12 @@ test('custom timeout and HTTP rejection never change global settings',async()=>{
 
 test('strict URL/color/gradient validation blocks credentials, script protocols and CSS injection',async()=>{
   const h=harness({blogbg:'#112233'});
-  const invalid=['javascript:alert(1)','data:image/png;base64,x','https://user:pw@example.com/a','https://user@example.com/a','https://example.com/a\\b','https://example.com/a;--x:1','https://example.com/a\nb','https://example.com/a\"','https://example.com/a)','url(https://example.com/a);color:red','linear-gradient(red,blue)','radial-gradient(red,blue)','#wat','#12345','#112233; color:red','https://example.com/<style>'];
+  const invalid=['javascript:alert(1)','https://user:pw@example.com/a','https://user@example.com/a','https://example.com/a\\b','https://example.com/a;--x:1','https://example.com/a\nb','https://example.com/a\"','https://example.com/a)','url(https://example.com/a);color:red','linear-gradient(red,blue)','radial-gradient(red,blue)','#wat','#12345','#112233; color:red','https://example.com/<style>'];
   for(const value of invalid){assert.equal(h.ctx.appearanceBackgroundParse(value),null,value);assert.equal(await h.ctx.changeAppearanceBackground(value),false,value);}
   assert.equal(h.storage.get('blogbg'),'#112233');assert.equal(h.images.length,0);
+  assert.equal(h.ctx.appearanceBackgroundParse('data:image/jpeg;base64,abc').kind,'image');
+  assert.equal(h.ctx.appearanceBackgroundParse('/assets/bg-day.jpg').kind,'image');
+  assert.equal(h.ctx.appearanceBackgroundSafeUrl('data:image/png;base64,x',true),'data:image/png;base64,x');
   for(const value of ['#123','#abcd','#aabbcc','#aabbccdd'])assert.equal(h.ctx.appearanceBackgroundParse(value).kind,'solid');
   assert.equal(h.ctx.appearanceBackgroundParse('url(\"http://example.com/a.jpg\")').url,'http://example.com/a.jpg');
   assert.equal(h.ctx.appearanceBackgroundSafeUrl('http://example.com/a',true),'');
@@ -369,10 +384,10 @@ test('strict URL/color/gradient validation blocks credentials, script protocols 
 
 test('catalog image and runtime API metadata use ids and checked state, unknown IDs do nothing',async()=>{
   const h=harness();h.installApis();h.mount();h.ctx.initAppearanceBackgrounds();
-  let pending=h.ctx.selectAppearanceBackground('anime-1');h.images[0].load();assert.equal(await pending,true);
-  let button=h.document.ids.get('ap-bg-category-anime').children[0];assert.equal(button.getAttribute('aria-pressed'),'true');assert.equal(button.querySelector('.ap-bg-check').hidden,false);assert.equal(h.document.ids.get('ap-bg-current-name').textContent,'二次元 01');
-  pending=h.ctx.selectAppearanceBackgroundApi('picsum');h.images[1].load();assert.equal(await pending,true);
-  button=h.document.ids.get('ap-background-panel').querySelector('[data-ap-bg-id="api-picsum"]');assert.equal(button.getAttribute('aria-pressed'),'true');assert.equal(button.querySelector('.ap-bg-check').hidden,false);assert.match(h.document.ids.get('ap-bg-current-meta').textContent,/刷新可能/);
+  let pending=h.ctx.selectAppearanceBackground('local-day');h.images[0].load();assert.equal(await pending,true);
+  let button=h.document.ids.get('ap-bg-category-anime').children[0];assert.equal(button.getAttribute('aria-pressed'),'true');assert.equal(button.querySelector('.ap-bg-check').hidden,false);assert.equal(h.document.ids.get('ap-bg-current-name').textContent,'白天海岸');
+  pending=h.ctx.selectAppearanceBackgroundApi('bingDayBg');h.images[1].load();assert.equal(await pending,true);
+  button=h.document.ids.get('ap-background-panel').querySelector('[data-ap-bg-id="api-bingDayBg"]');assert.equal(button.getAttribute('aria-pressed'),'true');assert.equal(button.querySelector('.ap-bg-check').hidden,false);assert.match(h.document.ids.get('ap-bg-current-meta').textContent,/刷新可能/);
   assert.equal(await h.ctx.selectAppearanceBackground('nope'),false);assert.equal(await h.ctx.selectAppearanceBackgroundApi('nope'),false);
 });
 
@@ -385,11 +400,11 @@ test('global cancel settles pending work; post-reset init syncs default metadata
 });
 
 test('default preview follows actual theme and mobile breakpoint without eager homepage requests',async()=>{
-  for(const [theme,width,file] of [['light',769,'id/1015/1920/1080'],['dark',769,'id/1044/1920/1080'],['light',768,'id/1018/1920/1080'],['dark',768,'id/1039/1920/1080']]){
+  for(const [theme,width,file] of [['light',769,'/assets/bg-day.jpg'],['dark',769,'/assets/bg-night.jpg'],['light',768,'/assets/bg-day.jpg'],['dark',768,'/assets/bg-night.jpg']]){
     const h=harness({}, {theme,width});await h.ctx.restoreAppearanceBackground();
     assert.equal(h.document.imageSources.length,0);assert.equal(h.observers.length,0);assert.equal(h.listeners.size,0);
     h.mount();h.ctx.initAppearanceBackgrounds();
-    assert.equal(h.document.ids.get('ap-bg-current-preview').children[0].src,'https://picsum.photos/'+file);
+    assert.equal(h.document.ids.get('ap-bg-current-preview').children[0].src,file);
     assert.equal(h.observers.length,1);assert.equal(h.listeners.size,1);
     assert.doesNotMatch(h.ctx.appearanceBackgroundMarkup(),/<h2/);
   }
@@ -401,10 +416,10 @@ test('mounted default preview updates on theme/resize and avoids duplicate regis
   h.ctx.initAppearanceBackgrounds();assert.equal(h.document.imageSources.length,initial);assert.equal(h.observers.length,1);
   assert.deepEqual(plain(h.observers[0].options),{attributes:true,attributeFilter:['data-theme']});
   h.document.documentElement.setAttribute('data-theme','dark');h.observers[0].fn();
-  assert.match(h.document.ids.get('ap-bg-current-preview').children[0].src,/id\/1044\//);
+  assert.match(h.document.ids.get('ap-bg-current-preview').children[0].src,/bg-night\.jpg/);
   const darkCount=h.document.imageSources.length;h.window.innerWidth=800;h.listeners.get('resize')();assert.equal(h.document.imageSources.length,darkCount);
-  h.window.innerWidth=768;h.listeners.get('resize')();assert.match(h.document.ids.get('ap-bg-current-preview').children[0].src,/id\/1039\//);
-  h.document.documentElement.setAttribute('data-theme','light');h.observers[0].fn();assert.match(h.document.ids.get('ap-bg-current-preview').children[0].src,/id\/1018\//);
+  h.window.innerWidth=768;h.listeners.get('resize')();assert.match(h.document.ids.get('ap-bg-current-preview').children[0].src,/bg-night\.jpg/);
+  h.document.documentElement.setAttribute('data-theme','light');h.observers[0].fn();assert.match(h.document.ids.get('ap-bg-current-preview').children[0].src,/bg-day\.jpg/);
   await h.ctx.changeAppearanceBackground('#123456');const solidCount=h.document.imageSources.length;h.window.innerWidth=1024;h.listeners.get('resize')();assert.equal(h.document.imageSources.length,solidCount);assert.equal(h.storage.get('blogbg'),'#123456');
 });
 
