@@ -19,6 +19,16 @@
     } catch (e) { return null; }
   }
   function def(v, dv) { return (v == null || v === "" || v === "undefined" || v === "null") ? dv : v; }
+  function rgbChannels(value) {
+    var m = /^rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/.exec(String(value).trim());
+    if (m) return [m[1], m[2], m[3]];
+    var hex = /^#([0-9a-f]{6})$/i.exec(String(value).trim());
+    if (hex) {
+      var h = hex[1];
+      return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    }
+    return [57, 197, 187];
+  }
   function tag(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
   var SAME = ";--darkmode-bg:";
   // 新增互动偏好：首帧就隐藏关闭的挂件（猫咪由 deferred 脚本创建）。
@@ -44,11 +54,16 @@
   tag("themeColor", ":root{--theme-color:" + color + " !important}");
   // 4b) 主题色实底上的前景色（首帧就得有，否则浅色预设会先闪一下白字；算法与 settings.js 一致）
   var lin = function (v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
-  var ch = String(color).match(/(\d+)/g) || [];
-  var L = ch.length >= 3 ? 0.2126 * lin(+ch[0]) + 0.7152 * lin(+ch[1]) + 0.0722 * lin(+ch[2]) : 0;
+  var ch = rgbChannels(color);
+  var L = 0.2126 * lin(+ch[0]) + 0.7152 * lin(+ch[1]) + 0.0722 * lin(+ch[2]);
   d.style.setProperty("--on-theme", L > 0.19 ? "#141a1c" : "#ffffff");
   // 4b-2) 渐变按钮（公告栏下载按钮）要往「远离前景色」的方向调，否则深色那头会把字吃掉
   d.style.setProperty("--on-theme-away", L > 0.19 ? "#ffffff" : "#000000");
+  // 设置面板懒加载前，hr / Twikoo 按钮 / hover 底色依赖这几个透明变量；
+  // 不能等到第一次打开美化面板才写，否则首帧分隔线会因变量缺失而边框失效。
+  d.style.setProperty("--text-bg-hover", "rgba(" + ch.join(", ") + ", 0.7)");
+  d.style.setProperty("--high-trans-color", "rgba(" + ch.join(", ") + ", 0.5)");
+  d.style.setProperty("--hh-trans-color", "rgba(" + ch.join(", ") + ", 0.1)");
   // 4c) 实底图标块（右侧工具条那排 38×38）现在直接用主题色原色 + 白图标 + 轻微投影
   //     （见 source/css/site-inject.css 的 #rightside 块，2026-10-15 第三版），
   //     不再需要单独的 --theme-solid 计算。hover 仍是主题自带的浅橙 #FF7242。

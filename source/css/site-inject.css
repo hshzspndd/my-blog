@@ -43,6 +43,14 @@
 /* 使得「JS 完全没跑 / pjax 换页后点击处理丢失」时，原生锚点跳转也不会把标题顶到常驻顶栏底下。 */
 /* 实测注意：不要再给目标元素加 scroll-margin-top，两者会叠加（70+70=140px）造成偏移过大。 */
 /* JS 版补偿见 inject.bottom 的 scroll-gap-fix（实测落点 70px）。 */
+/* 主题色透明派生变量兜底：beauty-boot.js 会按已选主题色提前覆盖；这里只保证 JS 未执行、
+   或美化面板尚未懒加载时，hr / Twikoo 按钮 / hover 底色不会因为变量为空而失效。 */
+:root {
+  --text-bg-hover: rgba(57, 197, 187, 0.7);
+  --high-trans-color: rgba(57, 197, 187, 0.5);
+  --hh-trans-color: rgba(57, 197, 187, 0.1);
+}
+
 html { scroll-padding-top: 70px !important; }
 
 /* ── 2/12  #annoV2  ← 原 _config.fomalhaut.yml:1216-1295 ── */
