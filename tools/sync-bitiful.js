@@ -137,6 +137,14 @@ function manifestRecord(asset) {
   };
 }
 
+function sortedObject(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return value;
+  return Object.keys(value).sort().reduce((acc, key) => {
+    acc[key] = value[key];
+    return acc;
+  }, {});
+}
+
 function readResponseBody(body) {
   if (!body) return Promise.resolve(Buffer.alloc(0));
   if (Buffer.isBuffer(body)) return Promise.resolve(body);
@@ -361,7 +369,8 @@ async function syncStaticAssets(options = {}) {
   timing.prune = Date.now() - pruneStartedAt;
 
   const previousObjects = manifest.objects || {};
-  const manifestChanged = JSON.stringify(manifestObjects) !== JSON.stringify(previousObjects);
+  const manifestChanged =
+    JSON.stringify(sortedObject(manifestObjects)) !== JSON.stringify(sortedObject(previousObjects));
   const manifestPutStartedAt = Date.now();
   if (manifestChanged) {
     const manifestBody = Buffer.from(
