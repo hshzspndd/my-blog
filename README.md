@@ -577,7 +577,7 @@ npx hexo clean && npx hexo generate && npx gulp
 | `beauty-boot.js` | 美化模块首屏预置（把 localStorage 里的字体/主题色/背景尽早写进 `:root`，避免闪一下默认样式） |
 | `daynight-boot.js` | 全站日夜首屏预置：访客没手动选过时按真实日出日落定深浅色，并把 `window.fomalDayNight` 共享给侧栏日历与美化面板（旋钮 `window.fomalNightConfig`） |
 | `typewriter.js` | 首页副标题打字机「丝滑版」（同名 `window.Typed` 接管主题自带 Typed.js） |
-| `search-lazy.js` | Algolia 搜索按需加载（点开搜索才拉取） |
+| `search-lazy.js` | Algolia 脚本按需加载；当前站已切到本地搜索，Algolia 禁用后该脚本直接空转 |
 | `scroll-gap-fix.js` | 锚点跳转补偿（常驻顶栏 70px） |
 | `webinfo-card.js` | 侧栏「小站资讯」卡：KPI 数字滚动、运行天数、站点更新时间 |
 | `ping-route.js` + `ping-route-boot.js` | 公告栏里每条部署线路的实时延迟徽标（boot 文件放可调参数 initialDelay / stagger） |

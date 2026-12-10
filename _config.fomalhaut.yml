@@ -68,7 +68,7 @@ social:
 
 # Algolia search
 algolia_search:
-  enable: true
+  enable: false
   hits:
     per_page: 5
   labels:
@@ -78,7 +78,7 @@ algolia_search:
 
 # Local search
 local_search:
-  enable: false
+  enable: true
   preload: true
   CDN:
 
@@ -1399,7 +1399,7 @@ CDN:
     main: /js/main.js?v=20261005-scroll1
     utils: /js/utils.js?v=20261005-scroll1
     # translate: https://cdn.tianli0.top/npm/js-heo@1.0.6/translate/tw_cn.js
-    # local_search:
+    local_search: /js/search/local-search.js?v=20261210-search1
     # algolia_js:
     algolia_search_v4: https://cdn.bootcdn.net/ajax/libs/algoliasearch/4.14.3/algoliasearch-lite.umd.js
     instantsearch_v4: https://cdn.bootcdn.net/ajax/libs/instantsearch.js/4.49.2/instantsearch.production.min.js
