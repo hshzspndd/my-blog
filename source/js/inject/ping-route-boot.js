@@ -5,8 +5,9 @@
  * retryDelay=失败重试的间隔，attempts=每条线路的探测次数上限（成功即止）。
  */
 window.__FOMAL_PING_ROUTE__ = {
+  autoProbe: false,
   initialDelay: 350,
   stagger: 180,
   retryDelay: 1500,
-  attempts: 2
+  attempts: 1
 };

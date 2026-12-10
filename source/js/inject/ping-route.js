@@ -27,6 +27,7 @@
 
   var boot = window.__FOMAL_PING_ROUTE__ || {};
   var DEFAULTS = {
+    autoProbe: true,
     root: '.card-announcement .anno2',
     linkSel: '.a-chip[href]',
     badgeClass: 'a-ms',
@@ -240,6 +241,7 @@
   function start() {
     if (started) return;
     started = true;
+    if (!cfg.autoProbe) return;
     run();
     /* 5 分钟后悄悄复测一轮；页面在后台标签页时跳过，切回来再测 */
     timer = setInterval(function () {
