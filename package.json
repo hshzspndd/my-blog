@@ -12,12 +12,14 @@
     "clean": "hexo clean",
     "deploy": "hexo deploy",
     "deploy:vercel": "node tools/deploy-vercel.js",
+    "sync:static": "node tools/sync-bitiful.js",
     "server": "hexo server"
   },
   "hexo": {
     "version": "6.3.0"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1188.0",
     "@upupming/hexo-renderer-markdown-it-plus": "^2.0.2",
     "gulp": "^4.0.2",
     "gulp-htmlmin": "^5.0.1",

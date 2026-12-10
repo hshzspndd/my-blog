@@ -3,6 +3,7 @@
 
 //用到的各个插件
 var gulp = require('gulp');
+var syncBitiful = require('./tools/sync-bitiful');
 var cleanCSS = require('gulp-clean-css');
 var htmlmin = require('gulp-html-minifier-terser');
 var htmlclean = require('gulp-htmlclean');
@@ -56,6 +57,15 @@ gulp.task('minify-html', () => {
       minifyURLs: true  //压缩页面URL
     }))
     .pipe(gulp.dest('./public'))
+});
+
+gulp.task('sync-bitiful', async () => {
+  if (!syncBitiful.isConfigured()) {
+    console.warn('[sync-bitiful] 未配置 BITIFUL_ACCESS_KEY / BITIFUL_SECRET_KEY，跳过桶同步；本次不会新增或覆盖 Bitiful 对象。');
+    return;
+  }
+  const result = await syncBitiful.syncStaticAssets();
+  console.log(`[sync-bitiful] 上传 ${result.uploaded}，跳过 ${result.skipped}，共 ${result.files}。`);
 });
 
 // 把构建产物里的 /fonts/、/my/img/、/assets/ 改写到 _config.yml 的 static_cdn。
@@ -127,6 +137,7 @@ gulp.task('deploy-json', (done) => {
 
 // 运行gulp命令时依次执行以下任务
 gulp.task('default', gulp.series(
+  'sync-bitiful',
   'rewrite-static-cdn',
   gulp.parallel('compress', 'minify-css', 'minify-html'),
   'deploy-json'
