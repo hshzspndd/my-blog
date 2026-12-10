@@ -70,17 +70,23 @@ gulp.task('rewrite-static-cdn', (done) => {
   const cdn = match
     ? match[1].trim().replace(/^['"]|['"]$/g, '').replace(/\/+$/, '')
     : '';
+  const siteMatch = config.match(/^url:\s*(.+?)\s*$/m);
+  const siteUrl = siteMatch
+    ? siteMatch[1].trim().replace(/^['"]|['"]$/g, '').replace(/\/+$/, '')
+    : '';
 
   if (!cdn) return done();
 
   const publicDir = path.join(__dirname, 'public');
   if (!fs.existsSync(publicDir)) return done();
 
+  const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const prefixes = ['fonts', 'my/img', 'assets'];
   const prefixPattern = prefixes
-    .map((prefix) => prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .map((prefix) => escapeRegExp(prefix))
     .join('|');
-  const rootAssetRe = new RegExp(`(["'(])\\/(${prefixPattern})\\/`, 'g');
+  const originPattern = siteUrl ? `(?:${escapeRegExp(siteUrl)})?` : '';
+  const rootAssetRe = new RegExp(`(["'(])${originPattern}\\/(${prefixPattern})\\/`, 'g');
   const textExts = new Set(['.html', '.css', '.js']);
 
   function rewriteFile(filePath) {
