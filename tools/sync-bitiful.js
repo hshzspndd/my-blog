@@ -132,14 +132,29 @@ async function syncStaticAssets(options = {}) {
       if (dryRun) continue;
 
       let remoteEtag = '';
+      let remoteMeta = {};
       try {
         const head = await client.send(new HeadObjectCommand({ Bucket: BUCKET, Key: key }));
         remoteEtag = String(head.ETag || '').replace(/^"|"$/g, '');
+        remoteMeta = {
+          CacheControl: head.CacheControl || '',
+          ContentType: head.ContentType || '',
+          ContentDisposition: head.ContentDisposition || '',
+        };
       } catch (error) {
         if (error.$metadata?.httpStatusCode !== 404) throw error;
       }
 
-      if (remoteEtag === md5Hex(body)) {
+      const localMeta = {
+        CacheControl: metadata.CacheControl,
+        ContentType: metadata.ContentType,
+        ContentDisposition: metadata.ContentDisposition,
+      };
+      const metadataMatch = Object.keys(localMeta).every(
+        (name) => String(remoteMeta[name] || '') === String(localMeta[name] || '')
+      );
+
+      if (remoteEtag === md5Hex(body) && metadataMatch) {
         skipped += 1;
         continue;
       }
