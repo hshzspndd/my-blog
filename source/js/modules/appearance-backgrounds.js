@@ -3,373 +3,30 @@
  * Only blogbg is managed here. resetBg_ / setBg remain the site's four-mode CSS contract.
  */
 var AP_BACKGROUND_CATALOG = [
-  {
-    "id": "anime-1",
-    "category": "anime",
-    "name": "二次元 01",
-    "thumb": "https://picsum.photos/seed/yuanshen1/400/225",
-    "value": "url(https://picsum.photos/seed/yuanshen1/1920/1080)",
-    "kind": "image"
-  },
-  {
-    "id": "anime-2",
-    "category": "anime",
-    "name": "二次元 02",
-    "thumb": "https://picsum.photos/seed/dm15/400/225",
-    "value": "url(https://picsum.photos/seed/dm15/1920/1080)",
-    "kind": "image"
-  },
-  {
-    "id": "anime-3",
-    "category": "anime",
-    "name": "二次元 03",
-    "thumb": "https://picsum.photos/seed/dm2/400/225",
-    "value": "url(https://picsum.photos/seed/dm2/1920/1080)",
-    "kind": "image"
-  },
-  {
-    "id": "anime-4",
-    "category": "anime",
-    "name": "二次元 04",
-    "thumb": "https://picsum.photos/seed/dm7/400/225",
-    "value": "url(https://picsum.photos/seed/dm7/1920/1080)",
-    "kind": "image"
-  },
-  {
-    "id": "anime-5",
-    "category": "anime",
-    "name": "二次元 05",
-    "thumb": "https://picsum.photos/seed/dm8/400/225",
-    "value": "url(https://picsum.photos/seed/dm8/1920/1080)",
-    "kind": "image"
-  },
-  {
-    "id": "anime-6",
-    "category": "anime",
-    "name": "二次元 06",
-    "thumb": "https://picsum.photos/seed/dm3/400/225",
-    "value": "url(https://picsum.photos/seed/dm3/1920/1080)",
-    "kind": "image"
-  },
-  {
-    "id": "anime-7",
-    "category": "anime",
-    "name": "二次元 07",
-    "thumb": "https://picsum.photos/seed/dm11/400/225",
-    "value": "url(https://picsum.photos/seed/dm11/1920/1080)",
-    "kind": "image"
-  },
-  {
-    "id": "anime-8",
-    "category": "anime",
-    "name": "二次元 08",
-    "thumb": "https://picsum.photos/seed/dm12/400/225",
-    "value": "url(https://picsum.photos/seed/dm12/1920/1080)",
-    "kind": "image"
-  },
-  {
-    "id": "landscape-1",
-    "category": "landscape",
-    "name": "风景 01",
-    "thumb": "https://picsum.photos/seed/fj1/400/225",
-    "value": "url(https://picsum.photos/seed/fj1/1920/1080)",
-    "kind": "image"
-  },
-  {
-    "id": "landscape-2",
-    "category": "landscape",
-    "name": "风景 02",
-    "thumb": "https://picsum.photos/seed/fj2/400/225",
-    "value": "url(https://picsum.photos/seed/fj2/1920/1080)",
-    "kind": "image"
-  },
-  {
-    "id": "landscape-3",
-    "category": "landscape",
-    "name": "风景 03",
-    "thumb": "https://picsum.photos/seed/fj3/400/225",
-    "value": "url(https://picsum.photos/seed/fj3/1920/1080)",
-    "kind": "image"
-  },
-  {
-    "id": "landscape-4",
-    "category": "landscape",
-    "name": "风景 04",
-    "thumb": "https://picsum.photos/seed/fj4/400/225",
-    "value": "url(https://picsum.photos/seed/fj4/1920/1080)",
-    "kind": "image"
-  },
-  {
-    "id": "landscape-5",
-    "category": "landscape",
-    "name": "风景 05",
-    "thumb": "https://picsum.photos/seed/fj5/400/225",
-    "value": "url(https://picsum.photos/seed/fj5/1920/1080)",
-    "kind": "image"
-  },
-  {
-    "id": "landscape-6",
-    "category": "landscape",
-    "name": "风景 06",
-    "thumb": "https://picsum.photos/seed/fj6/400/225",
-    "value": "url(https://picsum.photos/seed/fj6/1920/1080)",
-    "kind": "image"
-  },
-  {
-    "id": "landscape-7",
-    "category": "landscape",
-    "name": "风景 07",
-    "thumb": "https://picsum.photos/seed/fj7/400/225",
-    "value": "url(https://picsum.photos/seed/fj7/1920/1080)",
-    "kind": "image"
-  },
-  {
-    "id": "landscape-8",
-    "category": "landscape",
-    "name": "风景 08",
-    "thumb": "https://picsum.photos/seed/fj8/400/225",
-    "value": "url(https://picsum.photos/seed/fj8/1920/1080)",
-    "kind": "image"
-  },
-  {
-    "id": "pets-1",
-    "category": "pets",
-    "name": "萌宠 01",
-    "thumb": "https://picsum.photos/seed/mc1/400/225",
-    "value": "url(https://picsum.photos/seed/mc1/1920/1080)",
-    "kind": "image"
-  },
-  {
-    "id": "pets-2",
-    "category": "pets",
-    "name": "萌宠 02",
-    "thumb": "https://picsum.photos/seed/mc2/400/225",
-    "value": "url(https://picsum.photos/seed/mc2/1920/1080)",
-    "kind": "image"
-  },
-  {
-    "id": "pets-3",
-    "category": "pets",
-    "name": "萌宠 03",
-    "thumb": "https://picsum.photos/seed/mc3/400/225",
-    "value": "url(https://picsum.photos/seed/mc3/1920/1080)",
-    "kind": "image"
-  },
-  {
-    "id": "pets-4",
-    "category": "pets",
-    "name": "萌宠 04",
-    "thumb": "https://picsum.photos/seed/mc4/400/225",
-    "value": "url(https://picsum.photos/seed/mc4/1920/1080)",
-    "kind": "image"
-  },
-  {
-    "id": "pets-5",
-    "category": "pets",
-    "name": "萌宠 05",
-    "thumb": "https://picsum.photos/seed/mc5/400/225",
-    "value": "url(https://picsum.photos/seed/mc5/1920/1080)",
-    "kind": "image"
-  },
-  {
-    "id": "pets-6",
-    "category": "pets",
-    "name": "萌宠 06",
-    "thumb": "https://picsum.photos/seed/mc6/400/225",
-    "value": "url(https://picsum.photos/seed/mc6/1920/1080)",
-    "kind": "image"
-  },
-  {
-    "id": "pets-7",
-    "category": "pets",
-    "name": "萌宠 07",
-    "thumb": "https://picsum.photos/seed/mc7/400/225",
-    "value": "url(https://picsum.photos/seed/mc7/1920/1080)",
-    "kind": "image"
-  },
-  {
-    "id": "pets-8",
-    "category": "pets",
-    "name": "萌宠 08",
-    "thumb": "https://picsum.photos/seed/mc8/400/225",
-    "value": "url(https://picsum.photos/seed/mc8/1920/1080)",
-    "kind": "image"
-  },
-  {
-    "id": "gradient-1",
-    "category": "colors",
-    "name": "渐变 01",
-    "value": "linear-gradient(to right, #544a7d, #ffd452)",
-    "kind": "gradient"
-  },
-  {
-    "id": "gradient-2",
-    "category": "colors",
-    "name": "渐变 02",
-    "value": "linear-gradient(to bottom, #7f7fd5, #86a8e7, #91eae4)",
-    "kind": "gradient"
-  },
-  {
-    "id": "gradient-3",
-    "category": "colors",
-    "name": "渐变 03",
-    "value": "linear-gradient(to left, #654ea3, #eaafc8)",
-    "kind": "gradient"
-  },
-  {
-    "id": "gradient-4",
-    "category": "colors",
-    "name": "渐变 04",
-    "value": "linear-gradient(to top, #feac5e, #c779d0, #4bc0c8)",
-    "kind": "gradient"
-  },
-  {
-    "id": "gradient-5",
-    "category": "colors",
-    "name": "渐变 05",
-    "value": "linear-gradient(to top, #d3959b, #bfe6ba)",
-    "kind": "gradient"
-  },
-  {
-    "id": "gradient-6",
-    "category": "colors",
-    "name": "渐变 06",
-    "value": "linear-gradient(to top, #8360c3, #2ebf91)",
-    "kind": "gradient"
-  },
-  {
-    "id": "gradient-7",
-    "category": "colors",
-    "name": "渐变 07",
-    "value": "linear-gradient(to top, #108dc7, #ef8e38)",
-    "kind": "gradient"
-  },
-  {
-    "id": "gradient-8",
-    "category": "colors",
-    "name": "渐变 08",
-    "value": "linear-gradient(to top, #355c7d, #6c5b7b, #c06c84)",
-    "kind": "gradient"
-  },
-  {
-    "id": "solid-1",
-    "category": "colors",
-    "name": "纯色 01",
-    "value": "#ecb1b1",
-    "kind": "solid"
-  },
-  {
-    "id": "solid-2",
-    "category": "colors",
-    "name": "纯色 02",
-    "value": "#d3ebac",
-    "kind": "solid"
-  },
-  {
-    "id": "solid-3",
-    "category": "colors",
-    "name": "纯色 03",
-    "value": "#ace9ce",
-    "kind": "solid"
-  },
-  {
-    "id": "solid-4",
-    "category": "colors",
-    "name": "纯色 04",
-    "value": "#c1ebea",
-    "kind": "solid"
-  },
-  {
-    "id": "solid-5",
-    "category": "colors",
-    "name": "纯色 05",
-    "value": "#dee7f1",
-    "kind": "solid"
-  },
-  {
-    "id": "solid-6",
-    "category": "colors",
-    "name": "纯色 06",
-    "value": "#e9e3f2",
-    "kind": "solid"
-  },
-  {
-    "id": "solid-7",
-    "category": "colors",
-    "name": "纯色 07",
-    "value": "#f7eff5",
-    "kind": "solid"
-  },
-  {
-    "id": "mobile-1",
-    "category": "mobile",
-    "name": "手机 01",
-    "thumb": "https://picsum.photos/seed/mb4/400/225",
-    "value": "url(https://picsum.photos/seed/mb4/1080/1920)",
-    "kind": "image"
-  },
-  {
-    "id": "mobile-2",
-    "category": "mobile",
-    "name": "手机 02",
-    "thumb": "https://picsum.photos/seed/mb5/400/225",
-    "value": "url(https://picsum.photos/seed/mb5/1080/1920)",
-    "kind": "image"
-  },
-  {
-    "id": "mobile-3",
-    "category": "mobile",
-    "name": "手机 03",
-    "thumb": "https://picsum.photos/seed/mb6/400/225",
-    "value": "url(https://picsum.photos/seed/mb6/1080/1920)",
-    "kind": "image"
-  },
-  {
-    "id": "mobile-4",
-    "category": "mobile",
-    "name": "手机 04",
-    "thumb": "https://picsum.photos/seed/mb7/400/225",
-    "value": "url(https://picsum.photos/seed/mb7/1080/1920)",
-    "kind": "image"
-  },
-  {
-    "id": "mobile-5",
-    "category": "mobile",
-    "name": "手机 05",
-    "thumb": "https://picsum.photos/seed/mb8/400/225",
-    "value": "url(https://picsum.photos/seed/mb8/1080/1920)",
-    "kind": "image"
-  },
-  {
-    "id": "mobile-6",
-    "category": "mobile",
-    "name": "手机 06",
-    "thumb": "https://picsum.photos/seed/mb9/400/225",
-    "value": "url(https://picsum.photos/seed/mb9/1080/1920)",
-    "kind": "image"
-  },
-  {
-    "id": "mobile-7",
-    "category": "mobile",
-    "name": "手机 07",
-    "thumb": "https://picsum.photos/seed/mb16/400/225",
-    "value": "url(https://picsum.photos/seed/mb16/1080/1920)",
-    "kind": "image"
-  },
-  {
-    "id": "mobile-8",
-    "category": "mobile",
-    "name": "手机 08",
-    "thumb": "https://picsum.photos/seed/mb19/400/225",
-    "value": "url(https://picsum.photos/seed/mb19/1080/1920)",
-    "kind": "image"
-  }
+  {id:'local-day', category:'anime', name:'白天海岸', thumb:'/assets/bg-day.jpg', value:'url("/assets/bg-day.jpg")', kind:'image'},
+  {id:'local-night', category:'anime', name:'夜晚海平线', thumb:'/assets/bg-night.jpg', value:'url("/assets/bg-night.jpg")', kind:'image'},
+  {id:'local-forest', category:'landscape', name:'森林瀑布', thumb:'/assets/bg-forest.jpg', value:'url("/assets/bg-forest.jpg")', kind:'image'},
+  {id:'local-voyager', category:'landscape', name:'旅行者号', thumb:'/box/astronomy/img/voyager-spacecraft.png', value:'url("/box/astronomy/img/voyager-spacecraft.png")', kind:'image'},
+  {id:'gradient-1', category:'colors', name:'渐变 01', value:'linear-gradient(to right, #544a7d, #ffd452)', kind:'gradient'},
+  {id:'gradient-2', category:'colors', name:'渐变 02', value:'linear-gradient(to bottom, #7f7fd5, #86a8e7, #91eae4)', kind:'gradient'},
+  {id:'gradient-3', category:'colors', name:'渐变 03', value:'linear-gradient(to left, #654ea3, #eaafc8)', kind:'gradient'},
+  {id:'gradient-4', category:'colors', name:'渐变 04', value:'linear-gradient(to top, #feac5e, #c779d0, #4bc0c8)', kind:'gradient'},
+  {id:'gradient-5', category:'colors', name:'渐变 05', value:'linear-gradient(to top, #d3959b, #bfe6ba)', kind:'gradient'},
+  {id:'gradient-6', category:'colors', name:'渐变 06', value:'linear-gradient(to top, #8360c3, #2ebf91)', kind:'gradient'},
+  {id:'gradient-7', category:'colors', name:'渐变 07', value:'linear-gradient(to top, #108dc7, #ef8e38)', kind:'gradient'},
+  {id:'gradient-8', category:'colors', name:'渐变 08', value:'linear-gradient(to top, #355c7d, #6c5b7b, #c06c84)', kind:'gradient'},
+  {id:'solid-1', category:'colors', name:'纯色 01', value:'#ecb1b1', kind:'solid'},
+  {id:'solid-2', category:'colors', name:'纯色 02', value:'#d3ebac', kind:'solid'},
+  {id:'solid-3', category:'colors', name:'纯色 03', value:'#ace9ce', kind:'solid'},
+  {id:'solid-4', category:'colors', name:'纯色 04', value:'#c1ebea', kind:'solid'},
+  {id:'solid-5', category:'colors', name:'纯色 05', value:'#dee7f1', kind:'solid'},
+  {id:'solid-6', category:'colors', name:'纯色 06', value:'#e9e3f2', kind:'solid'},
+  {id:'solid-7', category:'colors', name:'纯色 07', value:'#f7eff5', kind:'solid'}
 ];
-var AP_BACKGROUND_CATEGORIES = [{id:'anime',name:'二次元'},{id:'landscape',name:'风景'},{id:'pets',name:'萌宠'},{id:'mobile',name:'手机'}];
+var AP_BACKGROUND_CATEGORIES = [{id:'anime',name:'二次元'},{id:'landscape',name:'风景'}];
 var AP_BACKGROUND_APIS = [
   {id:'bingDayBg',name:'必应每日壁纸'}, {id:'bingHistoryBg',name:'必应随机壁纸'},
-  {id:'EEEDog',name:'二次元随机'}, {id:'seovx',name:'随机美图'},
-  {id:'picsum',name:'Picsum 随机'}, {id:'waiBizhi',name:'高清壁纸随机'},
+  {id:'EEEDog',name:'二次元随机'}, {id:'waiBizhi',name:'高清壁纸随机'},
   {id:'btstu',name:'手机二次元随机'}, {id:'unsplash',name:'横屏二次元随机'}
 ];
 var apBackgroundState = { token:0, pending:null, current:'default', initialized:false,
@@ -384,8 +41,6 @@ function appearanceBackgroundApiValue(id) {
       case 'bingDayBg': return bingDayBg;
       case 'bingHistoryBg': return bingHistoryBg;
       case 'EEEDog': return EEEDog;
-      case 'seovx': return seovx;
-      case 'picsum': return picsum;
       case 'waiBizhi': return waiBizhi;
       case 'btstu': return btstu;
       case 'unsplash': return unsplash;
@@ -397,7 +52,12 @@ function appearanceBackgroundEscape(value) {
   return String(value).replace(/[&<>"']/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });
 }
 function appearanceBackgroundSafeUrl(value, httpsOnly) {
-  if(typeof value !== 'string' || !value || value.length > 2000 || /[\s"'()\\;{}<>`]/.test(value)) return '';
+  if(typeof value !== 'string' || !value) return '';
+  // dataURL（本地上传图片转码结果）：单独放行，长度上限 4.5MB，不走 URL 协议校验
+  if (/^data:image\/(png|jpe?g|gif|webp);base64,/i.test(value)) return value.length <= 4.5 * 1024 * 1024 ? value : '';
+  // 站点内根相对路径（/assets/...）：没有协议和主机名，new URL 会抛错，单独放行
+  if (/^\/[^\s"'()\\;{}<>`]/.test(value) && !/[\s"'()\\;{}<>`]/.test(value)) return value;
+  if (value.length > 2000 || /[\s"'()\\;{}<>`]/.test(value)) return '';
   try {
     var u = new URL(value);
     if(!/^https?:$/.test(u.protocol) || (httpsOnly && u.protocol !== 'https:') || !u.hostname || u.username || u.password) return '';
@@ -467,7 +127,7 @@ function appearanceBackgroundMarkup() {
     '<div class="ap-tabs" aria-label="背景类型">'+tabs+'</div><div id="ap-bg-main-wallpaper"><div class="ap-tabs" aria-label="壁纸分类">'+categoryTabs+'</div>'+categoryPanels+
     '<details class="ap-bg-advanced"><summary>高级：动态壁纸 API</summary><p class="ap-bg-meta">仅点击后加载。动态链接刷新可能返回不同图片；有些第三方服务可能暂时不可用。</p><div class="ap-bg-actions">'+apis+'</div></details></div>'+
     '<div id="ap-bg-main-colors" hidden><div class="ap-bg-grid">'+colors+'</div><label class="ap-bg-meta" for="define_colors">自定义纯色</label> <input type="color" id="define_colors" value="#f4d88a" oninput="changeBgColor()" aria-label="自定义背景颜色"></div>'+
-    '<div id="ap-bg-main-custom" hidden><label for="pic-link">HTTPS 图片链接</label><input type="url" id="pic-link" maxlength="1000" placeholder="https://example.com/background.webp" oninput="invalidateCustomBackground()" autocomplete="off"><div class="ap-bg-actions"><button type="button" class="ap-btn" onclick="previewCustomBackground()">预览并验证</button><button type="button" class="ap-btn" id="ap-bg-custom-apply" onclick="applyCustomBackground()" disabled>应用到全站</button></div><p id="ap-bg-custom-status" class="ap-status" role="status" aria-live="polite"></p><div id="ap-bg-custom-preview" class="ap-bg-thumb ap-bg-placeholder"></div></div></section>';
+    '<div id="ap-bg-main-custom" hidden><label for="pic-link">HTTPS 图片链接</label><input type="url" id="pic-link" maxlength="1000" placeholder="https://example.com/background.webp" oninput="invalidateCustomBackground()" autocomplete="off"><input type="file" id="bg-file" accept="image/*" hidden onchange="handleBackgroundFile(this)"><div class="ap-bg-actions"><button type="button" class="ap-btn" onclick="previewCustomBackground()">链接预览并验证</button><button type="button" class="ap-btn" onclick="pickBackgroundFile()">上传本地图片</button><button type="button" class="ap-btn" id="ap-bg-custom-apply" onclick="applyCustomBackground()" disabled>应用到全站</button></div><p id="ap-bg-custom-status" class="ap-status" role="status" aria-live="polite"></p><div id="ap-bg-custom-preview" class="ap-bg-thumb ap-bg-placeholder"></div></div></section>';
 }
 function appearanceBackgroundRenderPreview(container, metadata) {
   if(!container) return;
@@ -508,8 +168,8 @@ function syncAppearanceBackground() {
 function syncCustomBackground() {
   var status=appearanceBackgroundElement('ap-bg-custom-status');
   if(status) { status.textContent=apBackgroundState.customMessage; status.setAttribute('data-state',apBackgroundState.customStatus); }
-  var field=appearanceBackgroundElement('pic-link'), apply=appearanceBackgroundElement('ap-bg-custom-apply');
-  if(apply) apply.disabled=!(apBackgroundState.draft && field && field.value === apBackgroundState.draft.field);
+  var apply=appearanceBackgroundElement('ap-bg-custom-apply');
+  if(apply) apply.disabled=!(apBackgroundState.draft && apBackgroundState.draft.url);
 }
 function appearanceBackgroundStatus(state,message,retry) {
   apBackgroundState.status=state; apBackgroundState.message=message; apBackgroundState.retry=retry || null; syncAppearanceBackground();
@@ -637,6 +297,57 @@ function invalidateCustomBackground() {
   var preview=appearanceBackgroundElement('ap-bg-custom-preview');if(preview)preview.replaceChildren();
   syncCustomBackground();
 }
+function pickBackgroundFile() {
+  var f=appearanceBackgroundElement('bg-file'); if(f) f.click();
+}
+// 本地上传：FileReader 读成 dataURL，再压到最长边 1600、JPEG 0.72，避免 dataURL 撑爆 localStorage（上限约 5MB）。
+// 探针通过后才写 draft，和链接预览走同一套 draft → 验证 → 应用流程。
+function handleBackgroundFile(input) {
+  var file = input && input.files && input.files[0];
+  if (!file) return;
+  if (!/^image\//.test(file.type)) {
+    apBackgroundState.customStatus='error'; apBackgroundState.customMessage='请选择图片文件。'; syncCustomBackground(); return;
+  }
+  var reader = new FileReader();
+  reader.onload = function() {
+    var img = new Image();
+    img.onload = function() {
+      var canvas = document.createElement('canvas');
+      var maxSide = 1600;
+      var scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      var ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      var dataUrl;
+      try { dataUrl = canvas.toDataURL('image/jpeg', 0.72); }
+      catch (e) { apBackgroundState.customStatus='error'; apBackgroundState.customMessage='图片处理失败，请换一张。'; syncCustomBackground(); return; }
+      if (dataUrl.length > 4.5 * 1024 * 1024) {
+        apBackgroundState.customStatus='error'; apBackgroundState.customMessage='图片过大（转换后超过 4.5MB），请换一张更小的图。'; syncCustomBackground(); return;
+      }
+      invalidateCustomBackground();
+      var token = apBackgroundState.customToken;
+      apBackgroundState.customStatus='loading'; apBackgroundState.customMessage='正在处理本地图片，不会更改全站背景…'; syncCustomBackground();
+      var probe = appearanceBackgroundProbe(dataUrl); apBackgroundState.customPending = probe;
+      probe.promise.then(function(success) {
+        if (token !== apBackgroundState.customToken) return false;
+        apBackgroundState.customPending = null;
+        apBackgroundState.customStatus = success ? 'success' : 'error';
+        apBackgroundState.customMessage = success ? '预览已验证，可以应用到全站。' : '图片处理失败，请重试。';
+        if (success) {
+          apBackgroundState.draft = {field:'', url:dataUrl, isFile:true};
+          appearanceBackgroundRenderPreview(appearanceBackgroundElement('ap-bg-custom-preview'), {url:dataUrl, name:'自定义背景预览', kind:'image'});
+        }
+        syncCustomBackground(); return success;
+      });
+    };
+    img.onerror = function() {
+      apBackgroundState.customStatus='error'; apBackgroundState.customMessage='图片无法解码，请换一张。'; syncCustomBackground();
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
 function previewCustomBackground() {
   invalidateCustomBackground();
   var field=appearanceBackgroundElement('pic-link'), raw=field ? field.value : '';
@@ -658,13 +369,13 @@ function previewCustomBackground() {
   });
 }
 function applyCustomBackground() {
-  var field=appearanceBackgroundElement('pic-link'), draft=apBackgroundState.draft;
-  if(!draft || !field || field.value !== draft.field || !appearanceBackgroundSafeUrl(draft.url,true)) {
-    invalidateCustomBackground();return Promise.resolve(false);
-  }
+  var draft=apBackgroundState.draft;
+  if(!draft || !draft.url) { invalidateCustomBackground(); return Promise.resolve(false); }
+  var parsed=appearanceBackgroundParse(draft.url);
+  if(!parsed) { invalidateCustomBackground(); return Promise.resolve(false); }
   // Already probed: no second network validation and no TOCTOU field read in a later callback.
   appearanceBackgroundCancelPending();
-  appearanceBackgroundCommit(appearanceBackgroundParse(draft.url),true);return Promise.resolve(true);
+  appearanceBackgroundCommit(parsed,true); return Promise.resolve(true);
 }
 function cancelAppearanceBackground() {
   appearanceBackgroundCancelPending();invalidateCustomBackground();
@@ -675,6 +386,7 @@ function cancelAppearanceBackground() {
 function resetAppearanceBackground() {
   cancelAppearanceBackground();
   var field=appearanceBackgroundElement('pic-link');if(field)field.value='';
+  var file=appearanceBackgroundElement('bg-file');if(file)file.value='';
   appearanceBackgroundCommit(appearanceBackgroundParse('default'),true);
   apBackgroundState.customMessage='先预览并验证，再应用到全站。';syncCustomBackground();
 }

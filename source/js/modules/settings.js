@@ -710,12 +710,6 @@ let bingDayBg = "url(https://bing.biturl.top/?resolution=1920&format=image&index
 let bingHistoryBg = "url(https://bing.biturl.top/?resolution=1920&format=image&index=random&mkt=zh-CN)";
 // 二次元随机（2026-09-30 换到 loliapi；2026-10-06 改走同站横屏库 /acg/pc/ —— 原 /acg/ 每 3 次请求就有 1 次 404）
 let EEEDog = "url(https://www.loliapi.com/acg/pc/)";
-// 随机美图（2026-09-30 换到 api.dujin.org/pic/；2026-10-06 该接口开始返回 0 字节空图，改用 moe.jitsu.top 萌图）
-let seovx = "url(https://moe.jitsu.top/api?sort=pc)";
-// picsum随机
-let picsum = "url(https://picsum.photos/id/1043/1920/1080.webp)";
-// 小歪二次元
-// let waiDongman = "url(https://api.ixiaowai.cn/api/api.php)";
 // 高清壁纸（2026-09-30 修复：原 api.ixiaowai.cn 已失效）
 let waiBizhi = "url(https://www.loliapi.com/bg/)";
 // 手机竖屏二次元（2026-09-30 修复：原 api.btstu.cn 仅有 http，HTTPS 站会被浏览器按混合内容拦截）
