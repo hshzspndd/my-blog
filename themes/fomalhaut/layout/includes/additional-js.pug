@@ -14,9 +14,6 @@ div
   if theme.instantpage
     script(src=url_for(theme.asset.instantpage), type='module')
 
-  if theme.lazyload.enable
-    script(src=url_for(theme.asset.lazyload))
-
   if theme.snackbar.enable
     script(src=url_for(theme.asset.snackbar))
 
