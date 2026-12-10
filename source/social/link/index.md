@@ -238,23 +238,23 @@ type: "link"
 {% tabs link %}
 <!-- tab 🙋 butterfly-💭candy -->
 ```yml
-    - name: Demo
-      link: https://example.com/
-      avatar: https://picsum.photos/id/1016/1200/675
-      descr: Future is now 🍭🍭🍭
-      siteshot: https://picsum.photos/id/1039/800/450
+    - name: hshzspndd
+      link: https://blog2.hshzspndd.top
+      avatar: https://hshz-blog-static.s3.bitiful.net/my/img/sys/avatar.webp
+      descr: 分身
+      siteshot: https://image.thum.io/get/allowJPG/wait/20/width/600/crop/950/https://blog2.hshzspndd.top/
 ```
 <!-- endtab -->
 
 <!-- tab 🥗Volantis -->
 ```JSON
 {
-  "title": "Demo",
-  "screenshot": "https://picsum.photos/id/1039/800/450",
-  "url": "https://example.com/",
-  "avatar": "https://picsum.photos/id/1016/1200/675",
-  "description": "Future is now 🍭🍭🍭",
-  "keywords": "Demo"
+  "title": "hshzspndd",
+  "screenshot": "https://image.thum.io/get/allowJPG/wait/20/width/600/crop/950/https://blog2.hshzspndd.top/",
+  "url": "https://blog2.hshzspndd.top",
+  "avatar": "https://hshz-blog-static.s3.bitiful.net/my/img/sys/avatar.webp",
+  "description": "分身",
+  "keywords": "hshzspndd,个人博客"
 }
 ```
 <!-- endtab -->
@@ -263,12 +263,12 @@ type: "link"
 
 | 名称       | 数值                                                         |
 | ---------- | ------------------------------------------------------------ |
-| 站点名称   | Demo                                                   |
-| 站点截图   | https://picsum.photos/id/1039/800/450 |
-| 站点链接   | https://example.com/                                        |
-| 站长头像   | https://picsum.photos/id/1016/1200/675                         |
-| 站点描述   | Future is now🍭🍭🍭                         |
-| 站点关键词 | Demo,个人博客,代码                                     |
+| 站点名称   | hshzspndd |
+| 站点截图   | https://image.thum.io/get/allowJPG/wait/20/width/600/crop/950/https://blog2.hshzspndd.top/ |
+| 站点链接   | https://blog2.hshzspndd.top |
+| 站长头像   | https://hshz-blog-static.s3.bitiful.net/my/img/sys/avatar.webp |
+| 站点描述   | 分身 |
+| 站点关键词 | hshzspndd,个人博客 |
 
 <!-- endtab -->
 {% endtabs %}

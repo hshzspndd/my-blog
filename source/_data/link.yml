@@ -4,7 +4,8 @@
   class_desc: 交换友链请在友人帐页面留言
   link_list:
     - name: hshzspndd
-      link: https://blog2.hshzspndd.top
-      avatar: /my/img/sys/avatar.webp
+      link: https://blog.hshzspndd.top
+      avatar: https://blog.hshzspndd.top/img/sys_img/favicon.png
       descr: 分身
-
+      siteshot: /my/img/other/hshzspndd.png
+    
