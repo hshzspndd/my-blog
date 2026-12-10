@@ -58,6 +58,49 @@ gulp.task('minify-html', () => {
     .pipe(gulp.dest('./public'))
 });
 
+// 把构建产物里的 /fonts/、/my/img/、/assets/ 改写到 _config.yml 的 static_cdn。
+// 必须放在 Hexo generate 之后、CSS/JS/HTML 压缩之前；after_generate 时 public 还没落盘。
+gulp.task('rewrite-static-cdn', (done) => {
+  const fs = require('fs');
+  const path = require('path');
+
+  const configPath = path.join(__dirname, '_config.yml');
+  const config = fs.existsSync(configPath) ? fs.readFileSync(configPath, 'utf8') : '';
+  const match = config.match(/^static_cdn:\s*(.+?)\s*$/m);
+  const cdn = match
+    ? match[1].trim().replace(/^['"]|['"]$/g, '').replace(/\/+$/, '')
+    : '';
+
+  if (!cdn) return done();
+
+  const publicDir = path.join(__dirname, 'public');
+  if (!fs.existsSync(publicDir)) return done();
+
+  const prefixes = ['fonts', 'my/img', 'assets'];
+  const prefixPattern = prefixes
+    .map((prefix) => prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .join('|');
+  const rootAssetRe = new RegExp(`(["'(])\\/(${prefixPattern})\\/`, 'g');
+  const textExts = new Set(['.html', '.css', '.js']);
+
+  function rewriteFile(filePath) {
+    const source = fs.readFileSync(filePath, 'utf8');
+    const next = source.replace(rootAssetRe, (_, quote, prefix) => `${quote}${cdn}/${prefix}/`);
+    if (next !== source) fs.writeFileSync(filePath, next);
+  }
+
+  function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const fullPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(fullPath);
+      else if (textExts.has(path.extname(entry.name).toLowerCase())) rewriteFile(fullPath);
+    }
+  }
+
+  walk(publicDir);
+  done();
+});
+
 // 生成 public/deploy.json：小站资讯卡时间条第三项「更新」读同源 /deploy.json 的 at。
 // 原方案由 .github/workflows/autodeploy.yml 在 gulp 之后写；本站改成 Vercel 构建，
 // 那条工作流没跑，于是 /deploy.json 一直 404、卡片只能退回显示 MM-DD。
@@ -78,6 +121,7 @@ gulp.task('deploy-json', (done) => {
 
 // 运行gulp命令时依次执行以下任务
 gulp.task('default', gulp.series(
+  'rewrite-static-cdn',
   gulp.parallel('compress', 'minify-css', 'minify-html'),
   'deploy-json'
 ))
