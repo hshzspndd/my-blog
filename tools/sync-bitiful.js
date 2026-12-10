@@ -8,7 +8,7 @@
  *   BITIFUL_BUCKET         可选，默认 hshz-blog-static
  *   BITIFUL_ENDPOINT       可选，默认 https://s3.bitiful.net
  *   BITIFUL_REGION         可选，默认 cn-east-1
- *   BITIFUL_PRUNE          可选，1/true/yes 时删除桶内对应前缀下已不存在的本地对象
+ *   BITIFUL_PRUNE          可选，默认开启；0/false/no/off 时保留桶内多余对象
  */
 
 const fs = require('fs');
@@ -26,7 +26,7 @@ const BASE = path.join(__dirname, '..');
 const BUCKET = process.env.BITIFUL_BUCKET || 'hshz-blog-static';
 const ENDPOINT = process.env.BITIFUL_ENDPOINT || 'https://s3.bitiful.net';
 const REGION = process.env.BITIFUL_REGION || 'cn-east-1';
-const PRUNE = ['1', 'true', 'yes'].includes(String(process.env.BITIFUL_PRUNE || '').toLowerCase());
+const PRUNE = !['0', 'false', 'no', 'off'].includes(String(process.env.BITIFUL_PRUNE || '1').toLowerCase());
 
 const SYNC_PREFIXES = [
   {
