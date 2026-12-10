@@ -242,7 +242,6 @@ type: "link"
       link: https://blog2.hshzspndd.top
       avatar: https://hshz-blog-static.s3.bitiful.net/my/img/sys/avatar.webp
       descr: 分身
-      siteshot: https://image.thum.io/get/allowJPG/wait/20/width/600/crop/950/https://blog2.hshzspndd.top/
 ```
 <!-- endtab -->
 
@@ -250,7 +249,6 @@ type: "link"
 ```JSON
 {
   "title": "hshzspndd",
-  "screenshot": "https://image.thum.io/get/allowJPG/wait/20/width/600/crop/950/https://blog2.hshzspndd.top/",
   "url": "https://blog2.hshzspndd.top",
   "avatar": "https://hshz-blog-static.s3.bitiful.net/my/img/sys/avatar.webp",
   "description": "分身",
@@ -264,7 +262,6 @@ type: "link"
 | 名称       | 数值                                                         |
 | ---------- | ------------------------------------------------------------ |
 | 站点名称   | hshzspndd |
-| 站点截图   | https://image.thum.io/get/allowJPG/wait/20/width/600/crop/950/https://blog2.hshzspndd.top/ |
 | 站点链接   | https://blog2.hshzspndd.top |
 | 站长头像   | https://hshz-blog-static.s3.bitiful.net/my/img/sys/avatar.webp |
 | 站点描述   | 分身 |
