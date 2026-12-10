@@ -1328,7 +1328,6 @@ inject:
     # - <script async src="https://registry.npmmirror.com/element-ui/2.15.7/files/lib/index.js"></script> # ElementUI（577KB，同上，已移除）
     - <script async src="/libs/clipboard.min.js"></script> # 分享按钮依赖
     - <script async src="https://npm.elemecdn.com/pace-js@1.2.4/pace.min.js"></script> # 顶部进度条js
-    - <script defer src="/js/winbox.bundle.min.js"></script> # winbox
     - <script async src="//at.alicdn.com/t/c/font_3586335_hsivh70x0fm.js"></script> # js图标引入1
     - <script async src="//at.alicdn.com/t/c/font_3636804_glcijzcpx7f.js"></script> # js图标引入2
     - <script async src="//at.alicdn.com/t/c/font_3612150_gkavascgf3n.js"></script> # js图标引入3
@@ -1351,11 +1350,9 @@ inject:
     - <script defer src="/js/modules/nav.js?v=20261210-perf1"></script> # 导航栏标题/首屏欢迎语/随便逛逛/分享
     - <script defer src="/js/modules/cursor.js?v=20261015-fps2"></script> # 小猫咪/右键菜单/听话鼠标
     - <script defer src="/js/modules/footer-time.js?v=20261006"></script> # 页脚计时器
-    - <script defer src="/js/modules/appearance-fonts.js?v=20261010-preview1"></script> # 字体共用预览与加载保护
-    - <script defer src="/js/modules/appearance-backgrounds.js?v=20261210-bg1"></script> # 背景图库/预览与加载保护
+    - <script defer src="/js/inject/settings-lazy.js?v=20261210-lazy1"></script> # 设置面板/WinBox/外观模块：首次打开时再加载
     - <script defer src="/js/modules/fireflies.js?v=20261010-fireflies1"></script> # 萤火虫微光（默认关闭，低密度）
     - <script defer src="/js/modules/ripple.js?v=20261014-ripple1"></script> # 点击涟漪（第 4 个互动挂件，默认关闭，跟随主题色）
-    - <script defer src="/js/modules/settings.js?v=20261015-custom1"></script> # 美化模块（右下角齿轮设置面板，最大的一块）
     - <script defer src="/js/fomal.js"></script> # 站点主引导：模块地图 + 控制台策略 + 全局入口清单
     - <script defer src="/js/wechat-qr.js"></script> # 微信二维码点击弹层展示（同页灯箱，不跳转/不下载）
     - <script defer src="/js/festival.js"></script> # 节日提醒卡片（左上角通知）
@@ -1450,7 +1447,7 @@ CDN:
 # wowjs动画特效
 # see https://www.npmjs.com/package/hexo-butterfly-wowjs
 wowjs:
-  enable: true #控制动画开关。true是打开，false是关闭
+  enable: false #控制动画开关。true是打开，false是关闭（对齐官方：首屏不加载 WOW）
   priority: 10 #过滤器优先级
   mobile: false #移动端是否启用，默认移动端禁用
   animateitem:

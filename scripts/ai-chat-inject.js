@@ -21,13 +21,14 @@ const fs = require('fs');
 const path = require('path');
 
 const MARK = 'ai-chat-boot';
-const SCRIPT_SRC = '/js/ai-chat.js';
+const LAZY_SRC = '/js/inject/ai-chat-lazy.js';
+const APP_SRC = '/js/ai-chat.js';
 
-/** 给前端本体带一个版本号（源文件 mtime + 字节数）。
- *  没有它的话浏览器会一直吃缓存：改完 ai-chat.js，访客（包括自己）刷新页面拿到的还是旧脚本。 */
-function scriptVer() {
+/** 给前端脚本带一个版本号（源文件 mtime + 字节数）。
+ *  没有它的话浏览器会一直吃缓存：改完脚本，访客（包括自己）刷新页面拿到的还是旧脚本。 */
+function scriptVer(file) {
   try {
-    const st = fs.statSync(path.join(hexo.base_dir || process.cwd(), 'source/js/ai-chat.js'));
+    const st = fs.statSync(path.join(hexo.base_dir || process.cwd(), 'source', file));
     return '?v=' + Math.floor(st.mtimeMs).toString(36) + '-' + st.size.toString(36);
   } catch (e) { return ''; }
 }
@@ -95,8 +96,9 @@ hexo.extend.filter.register('after_render:html', function (html) {
     const json = JSON.stringify(cfg)
       .replace(/</g, '\\u003c')          // 防止 </script> 提前闭合
       .replace(/\u2028|\u2029/g, '');   // 行分隔符会让整个脚本语法错误
-    const boot = '<script id="' + MARK + '">window.AI_CHAT_CONFIG=' + json + ';</script>'
-      + '<script defer src="' + SCRIPT_SRC + scriptVer() + '"></script>';
+    const appUrl = APP_SRC + scriptVer('js/ai-chat.js');
+    const boot = '<script id="' + MARK + '">window.AI_CHAT_CONFIG=' + json + ';window.__AI_CHAT_LAZY__={app:' + JSON.stringify(appUrl) + '};</script>'
+      + '<script defer src="' + LAZY_SRC + scriptVer('js/inject/ai-chat-lazy.js') + '"></script>';
     return html.replace(/<\/body>/i, boot + '</body>');
   } catch (err) {
     try { hexo.log.warn('[ai-chat] 注入失败：' + (err && err.message)); } catch (e) {}

@@ -63,7 +63,12 @@
     st.textContent = "body{font-family:" + sysStack + "}";
     (document.head || document.getElementsByTagName("head")[0]).appendChild(st);
   } else { d.style.setProperty("--global-font", ft); }
-  // 6) 侧边部件 / 侧栏显隐 / 侧栏位置 / 顶栏常驻 / 霓虹灯 / 帧率
+  // 6) 代码字体：设置面板懒加载前，首帧也要恢复已保存的代码字体。
+  var cf = def(ls("codeFont"), "JetBrainsMono");
+  if (["JetBrainsMono", "FiraCode", "SourceCodePro"].indexOf(cf) >= 0) {
+    d.style.setProperty("--code-font", cf);
+  }
+  // 7) 侧边部件 / 侧栏显隐 / 侧栏位置 / 顶栏常驻 / 霓虹灯 / 帧率
   if (def(ls("rs"), "block") === "none") { tag("rightSide", ":root{--rightside-display: none}"); }
   else { tag("rightSide", ":root{--rightside-display: block}"); }
   if (def(ls("aside"), "1") === "0") { tag("aside-show", ":root{--layout-justify-content: center; --aside-content-display: none;}"); }

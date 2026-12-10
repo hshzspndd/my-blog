@@ -17,7 +17,7 @@
  *   /js/modules/cursor.js       小猫咪 / 右键菜单 / 听话鼠标
  *   /js/modules/ripple.js       点击涟漪（第 4 个互动挂件，默认关闭，跟随主题色）
  *   /js/modules/footer-time.js  页脚计时器（依赖上面两个 data/ 文件）
- *   /js/modules/settings.js     美化模块：右下角齿轮设置面板（最大的一块，约 1200 行）
+ *   /js/inject/settings-lazy.js 设置面板引导；首次打开时再加载 WinBox、外观模块和 settings.js
  *   另有 /js/lunar.js、/js/festival.js、/js/notify.js、/js/stats.js 等更早就拆出去的同级文件。
  *
  * 【为什么模块里都不套 IIFE】
@@ -81,7 +81,7 @@ window.__fomal = {
     "cursor.js": ["popupMenu", "CURSOR"],
     "ripple.js": ["FOMAL_RIPPLE"],
     "footer-time.js": ["createtime"],
-    "settings.js": ["createWinbox", "winboxNeedSize"],
+    "settings-lazy.js": ["__loadSettingsPanel", "toggleWinbox", "setColor"],
     "voyager1.js": ["vgDist"],
     "holidays.js": ["isRestDay"]
   },
