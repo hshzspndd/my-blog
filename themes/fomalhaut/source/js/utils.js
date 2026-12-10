@@ -1,3 +1,24 @@
+let fancyboxPromise = null
+
+function loadFancyboxAsset() {
+  if (window.Fancybox) return Promise.resolve()
+  if (fancyboxPromise) return fancyboxPromise
+  const asset = window.__FANCYBOX_ASSET__ || {}
+  if (!asset.js) return Promise.reject(new Error('Fancybox asset URL is not configured'))
+  fancyboxPromise = new Promise((resolve, reject) => {
+    const s = document.createElement('script')
+    s.src = asset.js
+    s.async = false
+    s.onload = () => resolve()
+    s.onerror = () => {
+      if (s.parentNode) s.parentNode.removeChild(s)
+      reject(new Error('Failed to load Fancybox'))
+    }
+    ;(document.body || document.head).appendChild(s)
+  })
+  return fancyboxPromise
+}
+
 const btf = {
   debounce: function (func, wait, immediate) {
     let timeout
@@ -237,6 +258,8 @@ const btf = {
     }
 
     if (service === 'fancybox') {
+      if (!ele.length) return
+
       ele.forEach(i => {
         if (i.parentNode.tagName !== 'A') {
           const dataSrc = i.dataset.lazySrc || i.src
@@ -245,14 +268,24 @@ const btf = {
         }
       })
 
-      if (!window.fancyboxRun) {
-        Fancybox.bind('[data-fancybox]', {
-          Hash: false,
-          Thumbs: {
-            autoStart: false
-          }
+      const bindFancybox = () => {
+        if (!window.fancyboxRun) {
+          Fancybox.bind('[data-fancybox]', {
+            Hash: false,
+            Thumbs: {
+              autoStart: false
+            }
+          })
+          window.fancyboxRun = true
+        }
+      }
+
+      if (window.Fancybox) {
+        bindFancybox()
+      } else {
+        loadFancyboxAsset().then(bindFancybox).catch(err => {
+          if (window.console && console.error) console.error('[lightbox-lazy]', err)
         })
-        window.fancyboxRun = true
       }
     }
   },

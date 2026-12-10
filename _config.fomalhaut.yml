@@ -1119,7 +1119,7 @@ pjax:
 
 # Inject the css and script (aplayer/meting)
 aplayerInject:
-  enable: true
+  enable: false # 播放器由 /js/inject/music-lazy.js 按音乐页按需加载
   per_page: false
 
 # Snackbar (Toast Notification 彈窗)
@@ -1351,6 +1351,7 @@ inject:
     - <script defer src="/js/modules/cursor.js?v=20261015-fps2"></script> # 小猫咪/右键菜单/听话鼠标
     - <script defer src="/js/modules/footer-time.js?v=20261006"></script> # 页脚计时器
     - <script defer src="/js/inject/settings-lazy.js?v=20261210-lazy1"></script> # 设置面板/WinBox/外观模块：首次打开时再加载
+    - <script defer src="/js/inject/music-lazy.js?v=20261210-lazy1"></script> # APlayer/Meting：仅音乐页加载
     - <script defer src="/js/modules/fireflies.js?v=20261010-fireflies1"></script> # 萤火虫微光（默认关闭，低密度）
     - <script defer src="/js/modules/ripple.js?v=20261014-ripple1"></script> # 点击涟漪（第 4 个互动挂件，默认关闭，跟随主题色）
     - <script defer src="/js/fomal.js"></script> # 站点主引导：模块地图 + 控制台策略 + 全局入口清单
