@@ -419,7 +419,7 @@ function appearanceBackgroundDefaultUrl() {
   var dark=!!(root && root.getAttribute('data-theme') === 'dark');
   var width=typeof window !== 'undefined' ? window.innerWidth : (root && root.clientWidth);
   var mobile=typeof width === 'number' && width <= 768;
-  return mobile ? (dark ? 'https://picsum.photos/id/1039/1920/1080' : 'https://picsum.photos/id/1018/1920/1080') : (dark ? 'https://picsum.photos/id/1044/1920/1080' : 'https://picsum.photos/id/1015/1920/1080');
+  return mobile ? (dark ? '/assets/bg-night.jpg' : '/assets/bg-day.jpg') : (dark ? '/assets/bg-night.jpg' : '/assets/bg-day.jpg');
 }
 function appearanceBackgroundWatchEnvironment() {
   if(apBackgroundState.environmentListening) return;
