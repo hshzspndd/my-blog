@@ -1179,12 +1179,10 @@ inject:
     # 预连接：首屏 5 个外部域名，提前完成 DNS+TCP+TLS，省下每域 1 个 RTT
     - <link rel="preconnect" href="https://lib.baomitu.com">
     - <link rel="preconnect" href="https://npm.elemecdn.com">
-    # 字体预加载：默认正文用霞鹜文楷，而它的 @font-face 写在 index.css 里，
-    # 不 preload 的话浏览器要等 CSS 解析完才发现它，关键链就成了 首页 → index.css → 字体。
-    # 注意：crossorigin 不能删 —— 字体按 CORS 模式取，少了它会被判定「凭据模式不匹配」而丢弃。
-    # 回滚：删掉这一行即可。
+    # 字体不做 preload：LXGW woff2 约 1.95MB，慢网下会在首屏关键路径抢带宽。
+    # @font-face 已设置 font-display:swap，CSS 解析后再后台加载字体即可；回滚即恢复下面的 preload。
     - <script src="/libs/lazyload.iife.min.js"></script> # 懒加载库必须作为真实 script 在 head 执行，主题注入到 .js-pjax 的那份不会运行
-    - <link rel="preload" as="font" type="font/woff2" href="/fonts/lxgw-wenkai-tc-chinese-traditional-400-normal.woff2" crossorigin>
+    # - <link rel="preload" as="font" type="font/woff2" href="/fonts/lxgw-wenkai-tc-chinese-traditional-400-normal.woff2" crossorigin>
     - <link rel="preconnect" href="https://sdk.51.la">
     - <link rel="preconnect" href="https://sdk.51.la" crossorigin> # 灵雀监控走 CORS
     - <link rel="dns-prefetch" href="https://at.alicdn.com">
