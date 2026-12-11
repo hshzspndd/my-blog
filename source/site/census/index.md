@@ -81,9 +81,13 @@ description: 网站统计看板：本站内容概览、51LA 实时访客数据�
   }
   var pad = function (n) { return (n < 10 ? '0' : '') + n }
   fetch('https://v6-widget.51.la/v6/' + LA_ID + '/quote.js?theme=#28D2C1,#333333,#484545,#D03E3E,#F4F8F7,#28D2C1,14&col=true&f=14&badge=icon_0&icon=center')
-    .then(function (res) { return res.text() })
+    .then(function (res) {
+      if (!res.ok) throw new Error('quote_' + res.status)
+      return res.text()
+    })
     .then(function (data) {
       var num = data.match(/(?<=<\/span><span>).*?(?=<\/span><\/p>)/g) || []
+      if (num.length < FIELDS.length) throw new Error('widget_format')
       FIELDS.forEach(function (i) {
         var el = statistic.querySelector('[data-census-field="' + i + '"]')
         if (el) el.textContent = fmt(num[i])
@@ -97,7 +101,7 @@ description: 网站统计看板：本站内容概览、51LA 实时访客数据�
     .catch(function (error) {
       console.log('51la:', error)
       statistic.setAttribute('data-state', 'error')
-      if (updated) updated.textContent = '统计数据暂时拿不到，稍后刷新试试'
+      if (updated) updated.textContent = '51LA 数据挂件未开启、暂无数据或返回格式变更'
     })
 })()
 </script>
