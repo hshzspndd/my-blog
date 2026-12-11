@@ -3,6 +3,10 @@
     "api/chat/completions.js": {
       "maxDuration": 60,
       "memory": 512
+    },
+    "api/analytics/baidu.js": {
+      "maxDuration": 30,
+      "memory": 512
     }
   },
   "regions": [

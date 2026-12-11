@@ -1,29 +1,14 @@
 var start_date = '20200101' // 开始日期
 var date = new Date();
 var end_date = '' + date.getFullYear() + (date.getMonth() > 8 ? (date.getMonth() + 1) : ("0" + (date.getMonth() + 1))) + (date.getDate() > 9 ? date.getDate() : ("0" + date.getDate())); // 结束日期
-// 更新链接 https://openapi.baidu.com/oauth/2.0/token?grant_type=refresh_token&refresh_token=<你的refresh_token>&client_id=<你的client_id>&client_secret=<你的client_secret>
-// API Key：{ CLIENT_ID }
-// Secret Key：{ CLIENT_SECRET }
-// 要看API Key与Secret Key见 http://developer.baidu.com/console#app/27508680
-// 如果前面的refresh token不行就用这个
-// refresh_token: <你的 refresh_token>
-var access_token = 'YOUR_BAIDU_ACCESS_TOKEN' // accessToken（2026-10-01 更新，有效期 30 天；refresh_token 一次性，刷新后须同步第 4/9 行）
-var site_id = 'YOUR_BAIDU_SITE_ID' // 网址 id
-var dataUrl = 'https://baidu-tongji.example.com/api?access_token=' + access_token + '&site_id=' + site_id
-// var dataUrl = 'https://baidu-tongji.example.com/api?site_id=' + site_id
+// 百度 access_token 有效期 30 天；刷新后只更新服务端环境变量，不写进前端。
+// 百度 Token 与 site_id 不放在前端；浏览器只请求本站服务端代理。
+// 代理读取 Vercel / Cloudflare 环境变量 BAIDU_ACCESS_TOKEN、BAIDU_SITE_ID。
+var dataUrl = '/api/analytics/baidu'
 var metrics = 'pv_count' // 统计访问次数 PV 填写 'pv_count'，统计访客数 UV 填写 'visitor_count'，二选一
 var metricsName = (metrics === 'pv_count' ? '访问次数' : (metrics === 'visitor_count' ? '访客数' : ''))
 // 这里为了统一颜色选取的是“明暗模式”下的两种字体颜色，也可以自己定义
 var color = document.documentElement.getAttribute('data-theme') === 'light' ? '#4c4948' : 'rgba(255,255,255,0.7)'
-
-function censusPlaceholder(value) {
-  var v = String(value == null ? '' : value);
-  return !v || /YOUR_|example\.com|yourname/i.test(v);
-}
-
-function censusAnalyticsReady() {
-  return !censusPlaceholder(access_token) && !censusPlaceholder(site_id) && !censusPlaceholder(dataUrl);
-}
 
 // —— 主题色读取与派生 ——
 // 主题色由主题运行时写进 <style id="themeColor">，内容是 :root{--theme-color:rgb(57, 197, 187)}
@@ -183,10 +168,6 @@ function showChartFallback(id, error) {
 
 // 访问地图
 function mapChart() {
-  if (!censusAnalyticsReady()) {
-    showChartFallback('map-chart', new Error('百度统计未配置：access_token / site_id 仍是占位值'));
-    return;
-  }
   let script = document.createElement("script")
   // let paramUrl = '&start_date=' + start_date + '&end_date=' + end_date + '&metrics=' + metrics + '&method=visit/district/a'; // 更换请求地址
   let paramUrl = '&start_date=' + start_date + '&end_date=' + end_date + '&metrics=' + metrics + '&method=overview/getDistrictRpt';
@@ -268,10 +249,6 @@ function mapChart() {
 
 // 访问趋势
 function trendsChart() {
-  if (!censusAnalyticsReady()) {
-    showChartFallback('trends-chart', new Error('百度统计未配置：access_token / site_id 仍是占位值'));
-    return;
-  }
   let script = document.createElement("script")
   let paramUrl = '&start_date=' + start_date + '&end_date=' + end_date + '&metrics=' + metrics + '&method=trend/time/a&gran=month'
   fetch(dataUrl + paramUrl).then(data => data.json()).then(data => {
@@ -405,10 +382,6 @@ function trendsChart() {
 
 // 访问来源
 function sourcesChart() {
-  if (!censusAnalyticsReady()) {
-    showChartFallback('sources-chart', new Error('百度统计未配置：access_token / site_id 仍是占位值'));
-    return;
-  }
   let script = document.createElement("script")
   let paramUrl = '&start_date=' + start_date + '&end_date=' + end_date + '&metrics=' + metrics + '&method=source/all/a';
   fetch(dataUrl + paramUrl).then(data => data.json()).then(data => {

@@ -835,16 +835,16 @@ new LingQue.Monitor().init({ id: "YOUR_LINGQUE_ID", sendSpaPv: true });
 
 页面顶部的「本站概览」由 `scripts/census-metrics.js` 在构建期生成文章数、字数、分类、标签、最近文章和近 12 个月发文，不依赖第三方统计；访客 KPI 与图表仍需下面的统计服务配置。
 
-访客地域、趋势、来源使用百度统计开放 API，配置在 `source/js/census.js`：
+访客地域、趋势、来源使用百度统计开放 API。Token 和站点 ID 不进前端，浏览器只请求同源代理 `/api/analytics/baidu`；代理由 `api/analytics/baidu.js`（Vercel）和 `functions/api/analytics/baidu.js`（Cloudflare Pages）提供。
 
-```js
-var start_date = '20200101'                     // 统计开始日期
-var access_token = 'YOUR_BAIDU_ACCESS_TOKEN'    // 百度统计 access_token（30 天有效）
-var site_id = 'YOUR_BAIDU_SITE_ID'              // 站点 ID
-// 刷新 token 的接口见文件第 4 行注释
+部署时在平台环境变量里配置：
+
+```text
+BAIDU_ACCESS_TOKEN=百度统计 access_token（30 天有效，刷新后更新环境变量）
+BAIDU_SITE_ID=百度统计站点 ID
 ```
 
-不想用就把 `source/site/census/` 整个目录删掉，并去掉菜单里的「网站统计」。
+未配置时，三张图显示服务端未配置兜底提示；不想用就把 `source/site/census/` 整个目录删掉，并去掉菜单里的「网站统计」。
 
 #### ⑤ GitHub 贡献日历
 
