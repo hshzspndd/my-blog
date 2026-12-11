@@ -1,0 +1,34 @@
+name: 更新 GitHub 贡献日历数据
+
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-gitcalendar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 生成贡献日历 JSON
+        run: node tools/build-gitcalendar-data.js
+        env:
+          GITHUB_USER: hshzspndd
+
+      - name: 提交日历数据
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add source/data/gitcalendar.json
+          git diff --cached --quiet || git commit -m '更新 GitHub 贡献日历数据'
+          git push

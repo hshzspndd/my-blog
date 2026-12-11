@@ -848,16 +848,18 @@ var site_id = 'YOUR_BAIDU_SITE_ID'              // 站点 ID
 
 #### ⑤ GitHub 贡献日历
 
-根 `_config.yml` 里的 `gitcalendar` 段（**默认已关闭**，因为它需要你自己搭数据源）：
+根 `_config.yml` 里的 `gitcalendar` 段：本站使用 GitHub Action 每天生成 `source/data/gitcalendar.json`，前端读取同源 `/data/gitcalendar.json`，不依赖第三方日历 API。
 
 ```yaml
 gitcalendar:
-  enable: true                       # 想用就改成 true
+  enable: true
   enable_page: /site/census/
-  user: yourname                     # GitHub 用户名
-  apiurl: "https://gitcalendar.example.com"   # 自建的 gitcalendar 服务
-  jsonurl: "https://cdn.jsdelivr.net/gh/yourname/gitcalendar-data@main/data.json" # 或 GitHub Action 定时产出的 JSON
+  user: hshzspndd
+  apiurl: ""                              # 预留自建 API；jsonurl 优先
+  jsonurl: "/data/gitcalendar.json"       # tools/build-gitcalendar-data.js 生成
 ```
+
+刷新脚本：`node tools/build-gitcalendar-data.js`；定时任务见 `.github/workflows/gitcalendar.yml`。
 
 ### 8.8 美化设置面板（每一项都干什么）
 
