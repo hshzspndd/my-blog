@@ -283,15 +283,15 @@ magnet:
   type: categories
   devide: 3
   display:
+    - name: 学习计划
+      display_name: 学习计划
+      icon: 📅
     - name: 学习资料
       display_name: 学习资料
       icon: 📚
     - name: 开始使用
       display_name: 开始使用
       icon: 🚀
-    - name: 魔改教程
-      display_name: 博客魔改教程
-      icon: 🍉
   color_setting:
     text_color: black # 文字默认颜色
     text_hover_color: white # 文字鼠标悬浮颜色
