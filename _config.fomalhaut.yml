@@ -698,8 +698,7 @@ footer:
 
 # Baidu Analytics
 # https://tongji.baidu.com/web/welcome/login
-# 4676d2185238807be2384e3987fd51bb
-baidu_analytics:
+baidu_analytics: d7e23a703c78647c8a32b501901cd95c
 
 # Google Analytics
 # https://analytics.google.com/analytics/web/
