@@ -275,7 +275,7 @@
   color: var(--census-muted);
 }
 
-/* ------------------------------------------------------------- 图表卡片 */
+/* ------------------------------------------------------------- 卡片 */
 
 .census-card {
   padding: 10px 14px;
@@ -295,21 +295,6 @@
 .census-card--git {
   padding: 8px 12px 4px;
   overflow-x: auto;
-}
-
-.census-chart {
-  width: 100%;
-}
-
-.census-chart--map { height: 560px; }
-.census-chart--trends { height: 320px; }
-.census-chart--sources { height: 400px; }
-
-/* 图表加载失败时的占位（DOM 由 census.js 的 showChartFallback 生成） */
-.census-fallback {
-  border-radius: 12px;
-  background: var(--census-soft);
-  border: 1px dashed var(--census-line);
 }
 
 /* ------------------------------------------------------------- 页脚说明 */
@@ -464,9 +449,6 @@
   .census-kpi { padding: 12px 13px 13px; }
 
   .census-card { padding: 8px 10px; }
-  .census-chart--map { height: 420px; }
-  .census-chart--trends { height: 280px; }
-  .census-chart--sources { height: 360px; }
 }
 
 @media (max-width: 420px) {

@@ -314,7 +314,7 @@ v1.0.0 是一次结构性重写，主要变化：
 | 美化设置面板 | `source/js/modules/settings.js` | 访客可自选字体、主题色、暗色、阅读模式、背景、特效开关，存 localStorage |
 | 侧栏日历 / 倒计时 | `source/js/aside-calendar.js` + `source/js/lunar.js` | 带农历、节气与节日提醒 |
 | 手机端抽屉 | `source/css/mobile-drawer.css` | 独立样式表，13 个小节：面板、字标、头像、统计胶囊、菜单、遮罩、入场动效 |
-| 网站统计页 | `source/site/census/` + `source/js/census.js` | 图表看板，配色由主题色派生 |
+| 网站统计页 | `source/site/census/` + `source/js/census-site.js` | 本站概览、51LA 访客 KPI 与 GitHub 贡献日历 |
 | 网址导航 | `source/box/nav/` | 圆形头像小卡式导航，纯 CSS 计数器 |
 | 天文星图 | `source/box/astronomy/voyager.html` | 独立完整页面，用 iframe 引入，`skip_render` 不参与渲染 |
 | PWA + Service Worker | `themes/fomalhaut/source/sw.js` | 离线预缓存 + 请求分流 |
@@ -546,7 +546,6 @@ npx hexo clean && npx hexo generate && npx gulp
 | `festival.js` | 节日提醒通知卡片（25 个节日集中成一张表） |
 | `celebrate.js` | 全屏礼炮 / 烟花（只在喜庆节日被 `festival.js` 动态插入） |
 | `author-status.js` | 侧栏个人信息卡右上角状态胶囊（按时间与节假日切换） |
-| `census.js` | 网站统计页图表数据（百度统计 API） |
 | `stats.js` | 文章统计页增强 |
 | `gitcalendar.js` | GitHub 贡献日历渲染 |
 | `notify.js` | 轻量通知组件（替代 Vue + Element-UI 的 `$notify`） |
@@ -813,7 +812,6 @@ busuanzi:
 #### ② 各平台统计脚本（填 ID 即生效）
 
 ```yaml
-baidu_analytics:                     # 百度统计 ID，https://tongji.baidu.com/web/welcome/login
 google_analytics:                    # GA4 衡量 ID（G-XXXXXXX）
 cnzz_analytics:                      # 友盟 CNZZ 站点 ID
 cloudflare_analytics:                # Cloudflare Web Analytics token
@@ -831,20 +829,9 @@ new LingQue.Monitor().init({ id: "YOUR_LINGQUE_ID", sendSpaPv: true });
 
 不需要就在 `_config.fomalhaut.yml` 的 `inject.head` / `inject.bottom` 里删掉 `sdk.51.la` 与 `/js/51la.js` 那几行。
 
-#### ④ 网站统计页 `/site/census/`（图表看板）
+#### ④ 网站统计页 `/site/census/`
 
-页面顶部的「本站概览」由 `scripts/census-metrics.js` 在构建期生成文章数、字数、分类、标签、最近文章和近 12 个月发文，不依赖第三方统计；访客 KPI 与图表仍需下面的统计服务配置。
-
-访客地域、趋势、来源使用百度统计开放 API。Token 和站点 ID 不进前端，浏览器只请求同源代理 `/api/analytics/baidu`；代理由 `api/analytics/baidu.js`（Vercel）和 `functions/api/analytics/baidu.js`（Cloudflare Pages）提供。
-
-部署时在平台环境变量里配置：
-
-```text
-BAIDU_ACCESS_TOKEN=百度统计 access_token（30 天有效，刷新后更新环境变量）
-BAIDU_SITE_ID=百度统计站点 ID
-```
-
-未配置时，三张图显示服务端未配置兜底提示；不想用就把 `source/site/census/` 整个目录删掉，并去掉菜单里的「网站统计」。
+页面顶部的「本站概览」由 `scripts/census-metrics.js` 在构建期生成文章数、字数、分类、标签、最近文章和近 12 个月发文，不依赖第三方统计；访客 KPI 来自 51LA 公开挂件，GitHub 贡献日历由 `.github/workflows/gitcalendar.yml` 每日生成本地 JSON。
 
 #### ⑤ GitHub 贡献日历
 
@@ -1170,7 +1157,7 @@ npx hexo deploy            # 按 _config.yml 的 deploy 段推送
 | 页脚文案 / 版权 / 徽章 | `themes/fomalhaut/layout/includes/footer.pug`（改完要重启 server）+ `footer.owner` / `footer.custom_text` |
 | 侧栏卡片开关 | `_config.fomalhaut.yml` 的 `aside` 段 |
 | 评论区 | `_config.fomalhaut.yml` 的 `comments.use` + 对应系统的段（如 `twikoo.envId`） |
-| 统计 ID | `_config.fomalhaut.yml` 的 `baidu_analytics` 等；51LA 在 `source/js/51la.js` |
+| 统计 ID | 51LA 在 `source/js/51la.js` |
 | AI 助手 | `_config.fomalhaut.yml` 的 `ai_chat` 段（详见 8.10） |
 | 字体 | `themes/fomalhaut/source/css/_custom/custom.css` 的「字体引入」一节 + `source/js/modules/appearance-fonts.js` 的 `APPEARANCE_TEXT_FONTS` / `APPEARANCE_CODE_FONTS` |
 | 社交图标 | `_config.fomalhaut.yml` 的 `social`（格式：`名称: 链接 || 图标类名 || 动画类名`） |

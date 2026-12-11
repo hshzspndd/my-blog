@@ -413,10 +413,6 @@ footer:
 # Analysis
 # --------------------------------------
 
-# Baidu Analytics
-# https://tongji.baidu.com/web/welcome/login
-baidu_analytics:
-
 # Google Analytics
 # https://analytics.google.com/analytics/web/
 google_analytics:

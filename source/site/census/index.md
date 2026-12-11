@@ -2,12 +2,9 @@
 title: 网站统计
 date: 2022-09-15 21:30:00
 comments: false
-description: 网站统计看板：本站内容概览、51LA 实时访客数据、GitHub 贡献日历，以及百度统计的访客地域分布、访问趋势与来源构成。
+description: 网站统计看板：本站内容概览、51LA 实时访客数据与 GitHub 贡献日历。
 ---
 
-<script defer data-pjax src="https://lib.baomitu.com/echarts/5.4.3/echarts.min.js"></script>
-<script defer data-pjax src="https://npm.elemecdn.com/echarts@4.9.0/map/js/china.js"></script>
-<script defer data-pjax src="/js/census.js"></script>
 <script defer data-pjax src="/js/census-site.js?v=20261211"></script>
 <link rel="stylesheet" href="/css/census.css?v=20261211-site">
 
@@ -59,45 +56,8 @@ description: 网站统计看板：本站内容概览、51LA 实时访客数据�
 <div id="gitZone"></div>
 </div>
 </section>
-<section class="census-sec">
-<div class="census-sec__head">
-<span class="census-sec__icon">🌏</span>
-<div class="census-sec__text">
-<div class="census-sec__title">访客地域分布</div>
-<div class="census-sec__desc">按省份统计，颜色越深代表访问次数越多</div>
-</div>
-</div>
-<div class="census-card">
-<div id="map-chart" class="census-chart census-chart--map"></div>
-</div>
-</section>
-<section class="census-sec">
-<div class="census-sec__head">
-<span class="census-sec__icon">📅</span>
-<div class="census-sec__text">
-<div class="census-sec__title">访客访问趋势</div>
-<div class="census-sec__desc">按月汇总，虚线为历史平均值</div>
-</div>
-</div>
-<div class="census-card">
-<div id="trends-chart" class="census-chart census-chart--trends"></div>
-</div>
-</section>
-<section class="census-sec">
-<div class="census-sec__head">
-<span class="census-sec__icon">🎨</span>
-<div class="census-sec__text">
-<div class="census-sec__title">访客来源构成</div>
-<div class="census-sec__desc">按来源渠道拆分，扇形面积代表占比</div>
-</div>
-</div>
-<div class="census-card">
-<div id="sources-chart" class="census-chart census-chart--sources"></div>
-</div>
-</section>
 <div class="census-note">
 <span>📈 访客数据：<a href="https://v6.51.la/" target="_blank" rel="noopener">51LA</a></span>
-<span>🌏 地域 / 趋势 / 来源：<a href="https://tongji.baidu.com/" target="_blank" rel="noopener">百度统计</a></span>
 <span>📊 贡献日历：<a href="https://github.com/hshzspndd" target="_blank" rel="noopener">GitHub</a></span>
 </div>
 </div>

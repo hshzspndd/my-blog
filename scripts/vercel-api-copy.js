@@ -21,10 +21,8 @@ const path = require('path');
 
 const PAIRS = [
   ['api/chat/completions.js', 'api/chat/completions.js'],
-  ['api/analytics/baidu.js', 'api/analytics/baidu.js'],
   ['vercel.json', 'vercel.json'],
-  ['functions/api/chat/completions.js', 'functions/api/chat/completions.js'],
-  ['functions/api/analytics/baidu.js', 'functions/api/analytics/baidu.js']
+  ['functions/api/chat/completions.js', 'functions/api/chat/completions.js']
 ];
 
 hexo.extend.filter.register('after_generate', function () {
