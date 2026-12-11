@@ -2799,27 +2799,41 @@ span.card-clock-weather {
 
 .ft-item-1 {
   display: flex;
-  height: 100%;
-  padding: 2px 14px;
   flex-direction: column;
   flex: 2;
+  padding: 2px 14px;
 }
 
 .t-top {
   display: flex;
+  gap: 12px;
+}
+
+.t-top .t-t-l,
+.t-top .t-t-r {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  border: 1px solid rgba(128, 128, 128, 0.16);
+  border-radius: 16px;
+  background: var(--hh-trans-color);
 }
 
 .t-top .t-t-l {
-  display: flex;
-  flex-direction: column;
   flex: 1.4;
-  margin-right: 10px;
+}
+
+.t-top .t-t-r {
+  flex: 1;
 }
 
 .t-top .t-t-l .bg-ad {
-  width: 85%;
-  border-radius: 10px;
-  padding: 0 10px;
+  width: 100%;
+  padding: 0;
+}
+
+.bg-ad div {
+  line-height: 1.8;
 }
 
 .btn-xz-box {
@@ -2844,21 +2858,24 @@ span.card-clock-weather {
   transition: all 0.2s ease-in-out;
 }
 
-.t-top .t-t-r {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
+.ft-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0;
+  margin: 0 !important;
+  list-style: none;
 }
 
-.ft-links {
-  padding: 0 14px;
+.ft-links li {
   list-style: none;
-  margin-top: 0 !important;
 }
 
 .ft-links li a {
-  display: inline-block !important;
-  width: 50%;
+  display: block;
+  width: 100%;
+  padding: 6px 8px;
+  text-align: center;
 }
 
 .ft-links li a:hover {
@@ -2868,13 +2885,9 @@ span.card-clock-weather {
 
 .ft-t {
   font-size: 1.1rem;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
   line-height: 1;
   font-weight: 600;
-}
-
-.t-l-t {
-  padding-left: 14px;
 }
 
 @media screen and (max-width: 768px) {
@@ -2899,6 +2912,10 @@ span.card-clock-weather {
   .t-top .t-t-r {
     margin-top: 16px;
     flex-basis: 100% !important;
+  }
+
+  .ft-links {
+    grid-template-columns: 1fr;
   }
 }
 #footer-wrap a {
