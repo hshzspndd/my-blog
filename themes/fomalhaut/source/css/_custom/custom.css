@@ -2797,21 +2797,12 @@ span.card-clock-weather {
   flex-wrap: wrap;
 }
 
-.ft-item-1,
-.ft-item-2 {
+.ft-item-1 {
   display: flex;
   height: 100%;
   padding: 2px 14px;
-}
-
-.ft-item-1 {
   flex-direction: column;
   flex: 2;
-}
-
-.ft-item-2 {
-  flex: 1;
-  flex-direction: column;
 }
 
 .t-top {
@@ -2875,10 +2866,6 @@ span.card-clock-weather {
   color: var(--theme-color) !important;
 }
 
-.ft-item-2 .ft-img-group {
-  width: 100%;
-}
-
 .ft-t {
   font-size: 1.1rem;
   margin-bottom: 20px;
@@ -2890,36 +2877,8 @@ span.card-clock-weather {
   padding-left: 14px;
 }
 
-.ft-item-2 .ft-img-group .img-group-item {
-  display: inline-block;
-  width: 18.4%;
-  margin-right: 14px;
-  margin-bottom: 6px;
-}
-
-.ft-item-2 .ft-img-group .img-group-item a {
-  display: inline-block;
-  width: 100%;
-  height: 100%;
-}
-
-.ft-item-2 .ft-img-group .img-group-item a img {
-  width: 100%;
-  max-height: 80px;
-  border-radius: 10px;
-}
-
-.ft-item-2 .ft-img-group .img-group-item a img:hover {
-  scale: 1.1;
-  transition: all 0.3s ease-in-out;
-}
-
 @media screen and (max-width: 768px) {
   .ft-item-1 {
-    flex-basis: 100% !important;
-  }
-
-  .ft-item-2 {
     flex-basis: 100% !important;
   }
 

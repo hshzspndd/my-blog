@@ -27,7 +27,6 @@
  *    6. pageWidthLimit     ← 原 _config.fomalhaut.yml:1438-1438
  *    7. rightMenuState     ← 原 _config.fomalhaut.yml:1444-1452
  *    8. webinfoCard        ← 原 _config.fomalhaut.yml:1492-1518
- *    9. ft-hide-self       ← 原 _config.fomalhaut.yml:1522-1526
  *   10. aplayerVolumeFix   ← 原 _config.fomalhaut.yml:1538-1542
  *   11. readModeIconGuard  ← 2026-10-04 新增（阅读模式标题风车兜底）
  *   12. cardAnimPerf       ← 2026-10-04 新增（首页卡片箭头 / 置顶角标流光改走 transform）
@@ -332,13 +331,6 @@ html[data-rm="off"] #rightside button:has(> i.fa-mouse)::after{content:"";positi
 .card-webinfo .wi-visit-item{text-align:center}
 .card-webinfo .wi-visit-num{font-size:16px;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums}
 .card-webinfo .wi-visit-label{font-size:11px;opacity:.55;margin-top:2px}
-
-/* ── 9/12  #ft-hide-self  ← 原 _config.fomalhaut.yml:1522-1526 ── */
-/* 页脚「推荐友链⌛」隐藏本站自己那一项（2026-10-03） */
-/* 该列表硬编码在 themes/fomalhaut/layout/includes/footer.pug:33-58，没有任何配置项可管； */
-/* 按 href 精准隐藏（:has() 现代 Chrome 生效，老浏览器不支持时优雅降级为仍显示）。 */
-/* 页脚推荐友链：去掉指向本站（example.com）的那一项 */
-.ft-img-group .img-group-item:has(> a[href*="example.com"]) { display: none !important; }
 
 /* ── 10/12  #aplayerVolumeFix  ← 原 _config.fomalhaut.yml:1538-1542 ── */
 /* 八音盒 APlayer 音量条「点了看不出变化」修复（2026-10-03） */

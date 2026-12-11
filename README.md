@@ -572,7 +572,6 @@ npx hexo clean && npx hexo generate && npx gulp
 | `archive-page.js` | 归档页卡片改版行为层：只读 `.article-sort` 重排成统计条 + 年份跳转 + 可折叠年份章节 + 卡片栅格（三层守卫 + 幂等，降级不改排版） |
 | `pc-local-link.js` | 版权卡「文章链接」显示当前访问域名（而不是写死主域名） |
 | `right-menu-state-boot.js` | 侧栏「右键模式」按钮的状态同步 |
-| `ft-ad-extra.js` | 页脚友链补一个「广告位招租」（靠 `a[title="广告位招租"]` 存在才生效） |
 
 ### 7.4 `scripts/` —— 站点级 Hexo 插件（构建期跑）
 
@@ -1001,13 +1000,11 @@ AI_PROXY_ALLOW_SUFFIXES=your-domain.com
 
 ### 8.12 页脚与页脚徽标
 
-页脚模板在 `themes/fomalhaut/layout/includes/footer.pug`，四块内容：
+页脚模板在 `themes/fomalhaut/layout/includes/footer.pug`，三块内容：
 
-1. **`格言` + `猜你想看`**（第 1–31 行）：文案与链接都直接写在 pug 里，改文字就改这里；
-2. **`推荐友链` 小头像格**（第 32–59 行）：硬编码的展示位，换成你自己的朋友即可（头像建议 100×100 以内）；
-   - `source/js/inject/ft-ad-extra.js` 会在末尾再补一个「广告位招租」凑成 4+4 两排；不想要就删掉那个文件与 `inject.bottom` 里的引用；
-3. **版权行 / 已运行天数 / 摸鱼徽章**（第 60–85 行）：文字来自 `_config.fomalhaut.yml` 的 `footer.owner` 与 `footer.custom_text`；
-4. **徽章列 `p#ghbdages`**（第 86–113 行）：一行小徽章，两种来源——
+1. **`格言` + `猜你想看`**：文案与链接都直接写在 pug 里，改文字就改这里；
+2. **版权行 / 已运行天数 / 摸鱼徽章**：文字来自 `_config.fomalhaut.yml` 的 `footer.owner` 与 `footer.custom_text`；
+3. **徽章列 `p#ghbdages`**：一行小徽章，两种来源——
    - **本地 SVG**：放在 `source/assets/badge/`，用 `/assets/badge/xxx.svg` 引用（仓库自带 `Theme-Fomalhaut-6513df.svg`、`CDN-npmmirror.svg`（去掉原版投影的那一份）、`Fomalhaut-work.svg`、`Fomalhaut-rest.svg`）；
    - **shields.io 动态徽章**：`https://img.shields.io/badge/左侧文字-右侧文字-颜色.svg`，例如
      `https://img.shields.io/badge/Frame-Hexo-blue.svg`、`https://img.shields.io/badge/Hosted-Vercel-brightgreen.svg`；
