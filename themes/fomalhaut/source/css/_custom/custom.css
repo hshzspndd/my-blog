@@ -41,7 +41,7 @@
  *   2471  顶部胶囊加载条 .pace（animation: gradient）
  *   2530  右键菜单 #rightMenu
  *   2589  页脚心跳 / 星空 / 雪花 / 小猫咪
- *   2781  版权、二级菜单圆角、搜索框、公告栏、关于页、欢迎信息、霓虹灯
+ *   2781  版权、二级菜单圆角、搜索框、公告栏、欢迎信息、霓虹灯
  *   2892  自定义页脚 #ft（站点统计 / 友链 / 格言 / 广告位占位）
  *   3055  手机侧栏、代码行号、右侧栏宽度、齿轮箭头圆角、作者状态
  *   3174  页脚波浪动画 .main-hero-waves-area
@@ -2761,17 +2761,6 @@ span.card-clock-weather {
   border-bottom: 2px solid var(--theme-color) !important;
 }
 
-/* 关于页面区块 */
-.about_page {
-  background: #fafafa;
-  border-radius: 20px;
-  padding: 12px;
-  margin: 5px;
-  border: 1px solid #c4c2c2;
-}
-[data-theme="dark"] .about_page {
-  background: #252525;
-}
 /* 首页文章信息彩色图标右边相隔5px */
 .post-ui-icon {
   margin-right: 2px;
@@ -3161,7 +3150,7 @@ i.fas.fa-cog.right_side {
 
 /* 图片圆角和边框 */
 .post-content img,
-#article-container:has(#gitZone, .about_page) img {
+#article-container:has(#gitZone) img {
   border-radius: 12px;
   border: 0.5px solid #80808030;
 }
@@ -3569,7 +3558,7 @@ hr:before {
 
 /* ─── 已清理（2026-10-03 屎山重构 P3）──────────────────────────────
    删除：TianliGPT 整段样式（189 行：:root --heo-* 变量 + .post-TianliGPT 及配套类）
-   原因：该功能已下线（source/site/time/index.md 更新日志记着「去除 TianliGPT」），配置与模板里都搜不到 tianliGPT；这段 --heo-* 变量还会误导人以为是主题变量
+   原因：该功能已下线，配置与模板里都搜不到 tianliGPT；这段 --heo-* 变量还会误导人以为是主题变量
    恢复：bak/2026-10-03-屎山重构/before/themes/fomalhaut/source/css/_custom/custom.css
    ─────────────────────────────────────────────────────────── */
 

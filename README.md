@@ -139,12 +139,6 @@
 - 降级与守卫：页面里没有 `ar-index` 时卡片照常渲染、只是不显示分类与阅读时长；容器必须是 `#archive` / `#category` / `#tag` 之一、`.article-sort` 恰好 1 个、且至少有一篇文章，全部通过才给容器加 `.ar-ready`（CSS 选择器全部以 `.ar-ready` 开头），任一环节不成立就整块失效、页面原样；容器上打 `data-ar-archive` 保幂等，首屏 / `pjax:complete` / `pageshow(persisted)` 都能安全重入；
 - 同一套样式与脚本对 `/categories/*`、`/tags/*` 也生效；`_config.yml` 新增 `archive_generator` 段（`per_page: 12`、按年 / 按月生成、`order_by: -date`），`_config.fomalhaut.yml` 的 `inject.head` 新增两行引入（`?v=20261013b`），回滚删掉这两行即可。
 
-**时间线档案页统计拆细（`source/js/timeline-archive.js`、`source/css/timeline-archive.css`）**
-
-- 头部统计把原来混在一起的「天数」拆成两个口径：**更新天数**（日期卡数）与**记录条数**（正文条目数，新增 `countEntries()` 数 `.timeline-item-content` 里的 `:scope > ol/ul > li`），并新增**历时**（首尾日期差的天数 + 「约 X 年 Y 个月」，按 30.4375 天/月折算）；
-- 年份分隔器文案改成「N 条记录 · M 天」；年份胶囊只写条数，底部多一条占比细条，宽度 = 该年条数 ÷ 全站条数；
-- 左栏日期轨从 104px 收到 62px、列间距 28px → 18px（1440px 屏卡片宽约 +52px）；窄屏（≤768px）改单列，日期挪到卡片上方一行小字。
-
 **日历热力图 pjax 修复（`source/js/gitcalendar.js`）**
 
 - 文件级的 `var git_init_seq = 0` 改成挂在 `window.__gitInitSeq` 上：pjax 换页时内联脚本先领号、随后加载的外链脚本会把计数器重置回 0，fetch 回来的数据被判成过期直接丢弃，表现为日历一直停在加载态。
@@ -189,7 +183,6 @@
 **细节修正**
 
 - 设置面板的复选框去掉 `translateY(5px)`（套上 flex 居中后会压到文字中线下方）；`.colorRow` 补 `user-select: none` 与 `caret-color: transparent`，点空隙不再落编辑光标；
-- 关于页第 5 层「结构化存储」去掉站长的私人数据源，只留评论数据；
 - 页脚主题版本号同步，npmmirror 徽章换成源站已去掉阴影的那一版。
 
 **回归脚本**
@@ -322,7 +315,6 @@ v1.0.0 是一次结构性重写，主要变化：
 | 侧栏日历 / 倒计时 | `source/js/aside-calendar.js` + `source/js/lunar.js` | 带农历、节气与节日提醒 |
 | 手机端抽屉 | `source/css/mobile-drawer.css` | 独立样式表，13 个小节：面板、字标、头像、统计胶囊、菜单、遮罩、入场动效 |
 | 网站统计页 | `source/site/census/` + `source/js/census.js` | 图表看板，配色由主题色派生 |
-| 时间线归档 | `source/site/time/` + `source/js/timeline-archive.js` | 用时间线标签写站史 / 里程碑 |
 | 网址导航 | `source/box/nav/` | 圆形头像小卡式导航，纯 CSS 计数器 |
 | 天文星图 | `source/box/astronomy/voyager.html` | 独立完整页面，用 iframe 引入，`skip_render` 不参与渲染 |
 | PWA + Service Worker | `themes/fomalhaut/source/sw.js` | 离线预缓存 + 请求分流 |
@@ -418,7 +410,6 @@ footer:
 menu:                              # 顶部导航（键 = 显示名，值 = 路径 || 图标）
   首页: / || fas fa-home
   归档: /archives/ || fas fa-archive
-  关于: /personal/about/ || fas fa-user
 ```
 
 **第三步：写文章**
@@ -507,7 +498,6 @@ npx hexo clean && npx hexo generate && npx gulp
 
 | 文件 | 负责的功能 | 哪里会用到 |
 | --- | --- | --- |
-| `about-page.css` | 关于页版式（Hero、线路卡、技术栈、时间线） | 选择器全部以 `.ab2` 开头，只影响 `/personal/about/` |
 | `aside-calendar.css` | 侧栏「日历卡 + 倒计时卡」外观 | 只作用 `#aside-calendar` / `#aside-countdown`，配 `js/aside-calendar.js` |
 | `archive-page.css` | 归档页卡片改版外观（年度分布柱、年份胶囊、年份章节、卡片栅格） | 选择器全部以 `.ar-ready` 开头，只影响 `/archives/`、`/categories/*`、`/tags/*` |
 | `avatar-glow.css` | 侧栏头像呼吸灯（颜色跟随主题色） | 全站侧栏生效 |
@@ -520,7 +510,6 @@ npx hexo clean && npx hexo generate && npx gulp
 | `navigation.css` | 顶栏导航改版（44×44px 触控区、磨砂按能力降级、站名光晕不裁切、按钮 hover 对齐） | 由 `_config.fomalhaut.yml` 的 `inject.head` 引入，配 `?v=` 缓存戳 |
 | `site-inject.css` | 站点注入样式合集（横幅公告、PC 浅色主题、侧栏加宽、列表分页、面包屑、小站资讯卡、aplayer 音量条、页脚隐藏本站项等） | 由 `_config.fomalhaut.yml` 的 `inject.head` 以 `<link>` 引入 |
 | `stats.css` | 文章统计页图表排版 | 只由 `/tags/` 页生效 |
-| `timeline-archive.css` | 「旧时光」页时间轴外观 | `/site/time/` |
 | `twikoo.css` | Twikoo 评论区美化（表单/列表/按钮统一到主题色） | 全站评论，配 `comments.use: Twikoo` |
 | `typewriter.css` | 首页副标题打字机观感 | 配 `js/inject/typewriter.js` |
 
@@ -560,7 +549,6 @@ npx hexo clean && npx hexo generate && npx gulp
 | `census.js` | 网站统计页图表数据（百度统计 API） |
 | `stats.js` | 文章统计页增强 |
 | `gitcalendar.js` | GitHub 贡献日历渲染 |
-| `timeline-archive.js` | 「旧时光」页时间轴行为层 |
 | `notify.js` | 轻量通知组件（替代 Vue + Element-UI 的 `$notify`） |
 | `pjax-guard.js` | 修 pjax 选择器不匹配导致的「换页退回整页刷新」与「加载遮罩一直转圈」 |
 | `wechat-qr.js` | 社交二维码点击 → 同页灯箱展示（不跳转不下载） |
@@ -581,7 +569,6 @@ npx hexo clean && npx hexo generate && npx gulp
 | `scroll-gap-fix.js` | 锚点跳转补偿（常驻顶栏 70px） |
 | `webinfo-card.js` | 侧栏「小站资讯」卡：KPI 数字滚动、运行天数、站点更新时间 |
 | `ping-route.js` + `ping-route-boot.js` | 公告栏里每条部署线路的实时延迟徽标（boot 文件放可调参数 initialDelay / stagger） |
-| `about-route-probe.js` | 关于页线路卡右下角的「实时延迟」徽标 |
 | `archive-page.js` | 归档页卡片改版行为层：只读 `.article-sort` 重排成统计条 + 年份跳转 + 可折叠年份章节 + 卡片栅格（三层守卫 + 幂等，降级不改排版） |
 | `pc-local-link.js` | 版权卡「文章链接」显示当前访问域名（而不是写死主域名） |
 | `right-menu-state-boot.js` | 侧栏「右键模式」按钮的状态同步 |
@@ -655,7 +642,6 @@ menu:
     归档: /archives/ || fas fa-archive
     标签: /tags/ || fas fa-tags
   友人帐: /social/link/ || fas fa-link
-  关于: /personal/about/ || fas fa-user
 ```
 
 缩进一层就是二级菜单。图标可以写 `fas fa-xxx`（Font Awesome）或 `faa-tada`、`faa-spin` 这类动画类名。
@@ -993,8 +979,6 @@ AI_PROXY_ALLOW_SUFFIXES=your-domain.com
 | --- | --- | --- |
 | 友人帐（友链） | `source/social/link/index.md` | `source/_data/link.yml` |
 | 网址导航 | `source/box/nav/index.md` | 页面内 HTML + `source/box/nav/icons/` 图标 |
-| 关于 | `source/personal/about/index.md` | 页面内 HTML，样式在 `source/css/about-page.css` |
-| 旧时光（时间线） | `source/site/time/index.md` | `{% timeline %}` 标签 |
 | 八音盒 | `source/life/music/index.md` | Meting API + 网易云歌单 ID |
 | 小游戏 / 动画 | `source/life/games/`、`source/box/animation/` | 外链演示 |
 | 天文星图 | `source/box/astronomy/voyager.html` | 独立 HTML，`skip_render` 不参与渲染 |

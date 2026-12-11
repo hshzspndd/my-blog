@@ -13,10 +13,7 @@ menu:
     天文馆: /box/astronomy/ || icon-wangyuanjing || faa-tada
     网址导航: /box/nav/ || icon-zhifengche || faa-tada
   友人帐: /social/link/ || icon-lianjie || faa-tada
-  网站 || icon-wangye || faa-tada || hide:
-    网站统计: /site/census/ || icon--tongjibiao || faa-tada
-    旧时光: /site/time/ || icon-xianxingshalou || faa-tada
-    关于: /personal/about/ || icon-paperplane || faa-tada
+  网站统计: /site/census/ || icon--tongjibiao || faa-tada
 
 # Code Blocks (代碼相關)
 # --------------------------------------
@@ -1223,30 +1220,6 @@ inject:
     # 换成从 --theme-color 派生；电脑端作者卡与手机抽屉头像共用同一套动画。
     # 回滚：删掉这一行即可（备份 bak/20261007-avatar-glow/before/_config.fomalhaut.yml）
     - <link rel="stylesheet" href="/css/avatar-glow.css?v=20261004q">
-    # ── 「旧时光」/site/time/ 时间轴改版（站点独立样式 + 脚本，不改主题源码）──────────
-    # source/css/timeline-archive.css 负责外观：年份分组（大号年份 + 细线 + 条数）、
-    # 左侧日期轨 + 右侧卡片、卡片左侧主题色装饰条、有序列表序号改成圆角小方块、
-    # 最新一条右上角挂一枚胶囊；配色全部由 --theme-color / --font-color / --card-bg 派生，
-    # 主题色和明暗模式跟着变，不写死颜色。
-    # source/js/timeline-archive.js 负责结构：拆日期 → 挂 id → 插年份分隔器 → 造头部锚点；
-    # 头部＝起止日期 · 历时天数（约 X 年 Y 个月）· 更新天数（日期卡数）· 记录条数（正文条目数）· 年份数；
-    # 年份胶囊只写「N 条」，底部细条＝该年条数占全部条数的比例（悬停有完整提示）。
-    # 只读主题渲染好的 DOM，不新增任何网络请求。
-    # 只在 /site/time/ 生效：两层守卫（#article-container 里只有这一条 timeline + 条目数 ≥ 8），
-    # CSS 选择器又全部带 .tl-ready（JS 确认通过后才加），任一环节缺失就整块失效、退回主题原样。
-    # 改 css/js 记得把下面两个 ?v= 一起提版本。回滚：删掉下面两行即可
-    # （配置备份 bak/20261009-timeline-archive/before/_config.fomalhaut.yml）。
-    - <link rel="stylesheet" href="/css/timeline-archive.css?v=20261011d">
-    - <script defer src="/js/timeline-archive.js?v=20261011b"></script>
-    # ── 关于页改版（站点独立样式 + 脚本，不改主题源码）──────────────────────────
-    # source/css/about-page.css：/personal/about/ 专用外观，全部选择器以 .ab2 开头；
-    #   含 Hero、6 张线路卡、实测参数对照表、技术栈六层分层、个人档案卡 + 昵称由来列表。
-    #   配色由 --theme-color / --font-color / --card-bg 派生，深色模式只覆盖 .ab2 上的变量。
-    # source/js/inject/about-route-probe.js：给每张线路卡挂「实时延迟」徽标（可点击重测），
-    #   页面静置 5 分钟静默复测一轮；找不到 .ab2 线路卡时整段直接 return，别的页面零开销。
-    # 改这两个文件记得把 ?v= 一起提版本。回滚：删掉下面两行即可
-    # （页面源码备份 bak/2026-10-04-about-redesign/before/index.md）。
-    - <link rel="stylesheet" href="/css/about-page.css?v=20261006">
     # ── 公告栏线路延时徽标（站点独立脚本，不改主题源码）────────────────────────
     # source/js/inject/ping-route-boot.js 放可调参数；ping-route.js 在每条线路胶囊后
     # 插一个 <span class="a-ms">，显示「本机 → 该线路」一次网络往返（如 82ms）。
@@ -1360,7 +1333,6 @@ inject:
     - <script src="/js/inject/webinfo-card.js"></script> # 小站资讯卡：KPI 数字滚动 + 运行天数
     - <script src="/js/inject/ft-ad-extra.js"></script> # 页脚友链补一个「广告位招租」
     - <script src="/js/inject/pc-local-link.js"></script> # 版权卡「文章链接」显示当前域名
-    - <script defer src="/js/inject/about-route-probe.js?v=20261006"></script> # 关于页线路卡「实时延迟」徽标（.ab2 作用域）
 
     # 公告栏 meta 数据条的填充脚本（数字来自侧栏「小站资讯」卡，卡不在或还没渲染就保持 —）
     - |

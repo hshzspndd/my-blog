@@ -11,7 +11,7 @@
  * 配色：全部由 --theme-color / --font-color / --card-bg 与 .dark 模式派生，不写死颜色。
  * 布局：内容区最大 1180px、卡片 auto-fit 栅格（≥1024px 两列、≥1480px 三列、
  *       ≤680px 单列），栅格列一律 minmax(0, 1fr) 配 min-width: 0，
- *       避免长标题把列顶宽（这条是 /site/time/ 时间轴改版踩过的坑）。
+ *       避免长标题把列顶宽。
  *
  * 卸载：删掉 _config.fomalhaut.yml inject.head 里的引入行即可，无其它依赖。
  * 仓库路径：source/css/archive-page.css
