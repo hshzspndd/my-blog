@@ -16,6 +16,15 @@ var metricsName = (metrics === 'pv_count' ? '访问次数' : (metrics === 'visit
 // 这里为了统一颜色选取的是“明暗模式”下的两种字体颜色，也可以自己定义
 var color = document.documentElement.getAttribute('data-theme') === 'light' ? '#4c4948' : 'rgba(255,255,255,0.7)'
 
+function censusPlaceholder(value) {
+  var v = String(value == null ? '' : value);
+  return !v || /YOUR_|example\.com|yourname/i.test(v);
+}
+
+function censusAnalyticsReady() {
+  return !censusPlaceholder(access_token) && !censusPlaceholder(site_id) && !censusPlaceholder(dataUrl);
+}
+
 // —— 主题色读取与派生 ——
 // 主题色由主题运行时写进 <style id="themeColor">，内容是 :root{--theme-color:rgb(57, 197, 187)}
 // 取值来自 source/js/fomal.js 的 setColor()（默认 green），所以只能在运行时读取、不能写死。
@@ -174,6 +183,10 @@ function showChartFallback(id, error) {
 
 // 访问地图
 function mapChart() {
+  if (!censusAnalyticsReady()) {
+    showChartFallback('map-chart', new Error('百度统计未配置：access_token / site_id 仍是占位值'));
+    return;
+  }
   let script = document.createElement("script")
   // let paramUrl = '&start_date=' + start_date + '&end_date=' + end_date + '&metrics=' + metrics + '&method=visit/district/a'; // 更换请求地址
   let paramUrl = '&start_date=' + start_date + '&end_date=' + end_date + '&metrics=' + metrics + '&method=overview/getDistrictRpt';
@@ -255,6 +268,10 @@ function mapChart() {
 
 // 访问趋势
 function trendsChart() {
+  if (!censusAnalyticsReady()) {
+    showChartFallback('trends-chart', new Error('百度统计未配置：access_token / site_id 仍是占位值'));
+    return;
+  }
   let script = document.createElement("script")
   let paramUrl = '&start_date=' + start_date + '&end_date=' + end_date + '&metrics=' + metrics + '&method=trend/time/a&gran=month'
   fetch(dataUrl + paramUrl).then(data => data.json()).then(data => {
@@ -388,6 +405,10 @@ function trendsChart() {
 
 // 访问来源
 function sourcesChart() {
+  if (!censusAnalyticsReady()) {
+    showChartFallback('sources-chart', new Error('百度统计未配置：access_token / site_id 仍是占位值'));
+    return;
+  }
   let script = document.createElement("script")
   let paramUrl = '&start_date=' + start_date + '&end_date=' + end_date + '&metrics=' + metrics + '&method=source/all/a';
   fetch(dataUrl + paramUrl).then(data => data.json()).then(data => {

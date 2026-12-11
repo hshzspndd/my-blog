@@ -833,7 +833,9 @@ new LingQue.Monitor().init({ id: "YOUR_LINGQUE_ID", sendSpaPv: true });
 
 #### ④ 网站统计页 `/site/census/`（图表看板）
 
-这一页用百度统计的开放 API 拉数据，配置在 `source/js/census.js`：
+页面顶部的「本站概览」由 `scripts/census-metrics.js` 在构建期生成文章数、字数、分类、标签、最近文章和近 12 个月发文，不依赖第三方统计；访客 KPI 与图表仍需下面的统计服务配置。
+
+访客地域、趋势、来源使用百度统计开放 API，配置在 `source/js/census.js`：
 
 ```js
 var start_date = '20200101'                     // 统计开始日期
