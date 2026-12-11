@@ -244,7 +244,6 @@ date: 2022-08-10 16:05:11
         <li><b>结构化存储</b><a href="https://www.mongodb.com/" target="_blank" rel="noopener">MongoDB</a>：托管 Twikoo 评论数据</li>
         <li><b>访问统计</b><a href="https://aoaoao.info/321.html" target="_blank" rel="noopener">不蒜子</a>（前端 UV/PV） + <a href="https://tongji.baidu.com/" target="_blank" rel="noopener">百度统计</a> + <a href="https://github.com/Eurkon/baidu-tongji-api" target="_blank" rel="noopener">baidu-tongji-api</a> 爬虫（部署在 Vercel）</li>
         <li><b>性能监控</b><a href="https://v6.51.la/" target="_blank" rel="noopener">51la</a> + <a href="https://perf.51.la/" target="_blank" rel="noopener">灵雀监控</a>（站点 JS 全部 <code>defer</code>，不进首屏关键路径）</li>
-        <li><b>友链朋友圈</b><a href="https://github.com/Rock-Candy-Tea/hexo-circle-of-friends" target="_blank" rel="noopener">hexo-circle-of-friends</a> 爬虫由 GitHub Actions 定时跑，产出静态 JSON 后交 <a href="https://www.jsdelivr.com/" target="_blank" rel="noopener">jsDelivr</a> 分发</li>
       </ul>
     </div>
     <div class="ab2-layer">
@@ -252,7 +251,7 @@ date: 2022-08-10 16:05:11
       <ul class="ab2-layer-body">
         <li><b>开发语言</b>HTML5 · CSS3 · JavaScript · <a href="https://pugjs.org/" target="_blank" rel="noopener">Pug</a> · <a href="https://stylus-lang.com/" target="_blank" rel="noopener">Stylus</a> · YAML · Node.js</li>
         <li><b>AI 辅助</b><a href="https://www.deepseek.com/" target="_blank" rel="noopener">DeepSeek V4.1 Flash</a> 与 GPT 6.1 Sol 模型 + DeepSeek Harness 终端智能体（本次全站重构的代码改写、样式排查与文案润色均由它协助完成）</li>
-        <li><b>站点增强</b><code>hexo-butterfly-swiper</code>（首页轮播） · <code>hexo-butterfly-clock-anzhiyu</code> · <code>hexo-butterfly-envelope</code> · <code>hexo-butterfly-tag-plugins-plus</code> · <code>hexo-magnet-fomal</code> · <code>hexo-pdf</code> · <code>hexo-tag-map</code></li>
+        <li><b>站点增强</b><code>hexo-butterfly-swiper</code>（首页轮播） · <code>hexo-butterfly-clock-anzhiyu</code> · <code>hexo-butterfly-tag-plugins-plus</code> · <code>hexo-magnet-fomal</code> · <code>hexo-pdf</code> · <code>hexo-tag-map</code></li>
         <li><b>版权声明</b>见 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>（署名 · 非商业性使用 · 相同方式共享）</li>
         <li><b>维护日志</b>见 <a href="/site/time/">旧时光</a> 栏目；<b>鸣谢</b>：Hexo、Butterfly、以及所有开源作者。</li>
       </ul>
@@ -288,7 +287,7 @@ date: 2022-08-10 16:05:11
     <li>根目录 <code>_config.yml</code>：站点名、作者、描述、<code>url</code>、部署仓库，换成你自己的。</li>
     <li>根目录 <code>_config.fomalhaut.yml</code>：主题全部开关都在这里 —— 社交链接、头像、首页轮播、评论、统计、AI 助手、侧栏卡片，按注释改即可。</li>
     <li>主题本体在 <code>themes/fomalhaut/</code>，站点级自定义样式在 <code>source/css/</code>、自定义脚本在 <code>source/js/</code>；两者分离，升级主题不会冲掉你的改动。</li>
-    <li><code>source/_posts/</code> 放自己的文章；<code>source/</code> 下不需要的页面（朋友圈、网址导航……）直接删掉即可。</li>
+    <li><code>source/_posts/</code> 放自己的文章；<code>source/</code> 下不需要的页面（网址导航……）直接删掉即可。</li>
     <li>本页的样式在 <code>source/css/about-page.css</code>，想换版式改那一个文件就够。</li>
   </ol>
   <div class="ab2-coda">这份源码的全部意义，是让你少走一遍前人在美化博客路上踩过的坑。祝你搭站顺利 🍭</div>

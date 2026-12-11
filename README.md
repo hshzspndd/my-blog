@@ -244,7 +244,7 @@
 - 一套**主题代码**（`themes/fomalhaut/`，Pug + Stylus 渲染）；
 - 一份**站点配置**（根目录 `_config.yml` + 根目录 `_config.fomalhaut.yml`）；
 - 一批**站点级增强**（根目录 `scripts/` 下的 Hexo 插件、`source/js/` 与 `source/css/` 下的自定义脚本与样式）；
-- 若干**示例页面**（网址导航、八音盒、友人帐、朋友圈、网站统计、时间线归档、天文星图……）与 2 篇示例文章。
+- 若干**示例页面**（网址导航、八音盒、友人帐、网站统计、时间线归档、天文星图……）与 2 篇示例文章。
 
 它解决的问题是：Hexo 生态里大量的美化方案都靠「直接改主题源码」，一旦主题更新就得重新抄一遍。
 本仓库把**主题代码**与**站点改动**放进不同目录，站点侧的东西全部通过「配置注入 + 独立 css/js 文件」实现，升级主题时只需要替换 `themes/fomalhaut/`。
@@ -654,9 +654,7 @@ menu:
   时间轴:
     归档: /archives/ || fas fa-archive
     标签: /tags/ || fas fa-tags
-  清单:
-    友人帐: /social/link/ || fas fa-link
-    朋友圈: /social/fcircle/ || faa-tada
+  友人帐: /social/link/ || fas fa-link
   关于: /personal/about/ || fas fa-user
 ```
 
@@ -989,12 +987,11 @@ AI_PROXY_ALLOW_SUFFIXES=your-domain.com
 
 `ai_chat.enable: false` 即可（面板、按钮、注入脚本都不会再出现）。
 
-### 8.11 友人帐 / 朋友圈等页面
+### 8.11 友人帐等页面
 
 | 页面 | 入口文件 | 数据来源 |
 | --- | --- | --- |
 | 友人帐（友链） | `source/social/link/index.md` | `source/_data/link.yml` |
-| 朋友圈 | `source/social/fcircle/index.md` | [hexo-circle-of-friends](https://github.com/Rock-Candy-Tea/hexo-circle-of-friends) 产出的静态 JSON |
 | 网址导航 | `source/box/nav/index.md` | 页面内 HTML + `source/box/nav/icons/` 图标 |
 | 关于 | `source/personal/about/index.md` | 页面内 HTML，样式在 `source/css/about-page.css` |
 | 旧时光（时间线） | `source/site/time/index.md` | `{% timeline %}` 标签 |
