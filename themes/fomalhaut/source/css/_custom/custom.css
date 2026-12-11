@@ -2806,21 +2806,26 @@ span.card-clock-weather {
 
 .t-top {
   display: flex;
-  gap: 12px;
+  gap: 16px;
+  align-items: stretch;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
 }
 
 .t-top .t-t-l,
 .t-top .t-t-r {
   display: flex;
   flex-direction: column;
-  padding: 14px;
-  border: 1px solid rgba(128, 128, 128, 0.16);
-  border-radius: 16px;
+  padding: 18px 20px;
+  border: 1px solid rgba(128, 128, 128, 0.18);
+  border-radius: 18px;
   background: var(--hh-trans-color);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
 }
 
 .t-top .t-t-l {
-  flex: 1.4;
+  flex: 1.25;
 }
 
 .t-top .t-t-r {
@@ -2833,11 +2838,14 @@ span.card-clock-weather {
 }
 
 .bg-ad div {
-  line-height: 1.8;
+  margin: 0;
+  line-height: 1.9;
+  font-size: 0.92rem;
 }
 
 .btn-xz-box {
-  margin-top: 10px;
+  margin-top: auto;
+  padding-top: 16px;
 }
 
 .btn-xz {
@@ -2861,31 +2869,53 @@ span.card-clock-weather {
 .ft-links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 10px;
   padding: 0;
   margin: 0 !important;
   list-style: none;
+  align-content: start;
 }
 
 .ft-links li {
   list-style: none;
+  min-width: 0;
 }
 
-.ft-links li a {
-  display: block;
+#footer-wrap .ft-links li a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   width: 100%;
-  padding: 6px 8px;
-  text-align: center;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid rgba(128, 128, 128, 0.14);
+  border-radius: 14px;
+  background: rgba(128, 128, 128, 0.08);
+  font-size: 0.92rem;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.ft-links li a:hover {
+#footer-wrap .ft-links li a::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--theme-color);
+  flex: none;
+}
+
+#footer-wrap .ft-links li a:hover {
   text-decoration: none !important;
   color: var(--theme-color) !important;
+  border-color: color-mix(in srgb, var(--theme-color) 35%, transparent);
+  background: color-mix(in srgb, var(--theme-color) 16%, transparent);
+  transform: translateX(2px);
 }
 
 .ft-t {
   font-size: 1.1rem;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   line-height: 1;
   font-weight: 600;
 }
@@ -2913,7 +2943,9 @@ span.card-clock-weather {
     margin-top: 16px;
     flex-basis: 100% !important;
   }
+}
 
+@media screen and (max-width: 420px) {
   .ft-links {
     grid-template-columns: 1fr;
   }
