@@ -244,7 +244,7 @@
 - 一套**主题代码**（`themes/fomalhaut/`，Pug + Stylus 渲染）；
 - 一份**站点配置**（根目录 `_config.yml` + 根目录 `_config.fomalhaut.yml`）；
 - 一批**站点级增强**（根目录 `scripts/` 下的 Hexo 插件、`source/js/` 与 `source/css/` 下的自定义脚本与样式）；
-- 若干**示例页面**（网址导航、画廊、八音盒、友人帐、朋友圈、网站统计、时间线归档、天文星图……）与 2 篇示例文章。
+- 若干**示例页面**（网址导航、八音盒、友人帐、朋友圈、网站统计、时间线归档、天文星图……）与 2 篇示例文章。
 
 它解决的问题是：Hexo 生态里大量的美化方案都靠「直接改主题源码」，一旦主题更新就得重新抄一遍。
 本仓库把**主题代码**与**站点改动**放进不同目录，站点侧的东西全部通过「配置注入 + 独立 css/js 文件」实现，升级主题时只需要替换 `themes/fomalhaut/`。
@@ -593,7 +593,6 @@ npx hexo clean && npx hexo generate && npx gulp
 | --- | --- |
 | `ai-chat-inject.js` | 往每个页面 `</body>` 前注入 `window.AI_CHAT_CONFIG` 与 `/js/ai-chat.js` |
 | `archive-index.js` | 给归档页 `</head>` 前插一段 `ar-index` JSON（全站每篇的标题/路径/日期/分类/字数/阅读分钟），供归档页卡片显示分类与阅读时长 |
-| `gallery-pager.js` | 相册自动分页（生成 `/box/gallery/wallpaper/p2.html` 这类分页） |
 | `magnet-local-links.js` | 修 `hexo-magnet-fomal` 首页小冰磁贴跳到外站的问题 |
 | `post-copyright-local-link.js` | 修文章版权卡「文章链接」写死主域名的问题 |
 | `sticky-post.js` | 正文标记置顶（`sticky: true` → 首页置顶角标） |
@@ -990,13 +989,12 @@ AI_PROXY_ALLOW_SUFFIXES=your-domain.com
 
 `ai_chat.enable: false` 即可（面板、按钮、注入脚本都不会再出现）。
 
-### 8.11 友人帐 / 朋友圈 / 画廊等页面
+### 8.11 友人帐 / 朋友圈等页面
 
 | 页面 | 入口文件 | 数据来源 |
 | --- | --- | --- |
 | 友人帐（友链） | `source/social/link/index.md` | `source/_data/link.yml` |
 | 朋友圈 | `source/social/fcircle/index.md` | [hexo-circle-of-friends](https://github.com/Rock-Candy-Tea/hexo-circle-of-friends) 产出的静态 JSON |
-| 画廊 | `source/box/gallery/index.md` + `wallpaper/index.md` | 页面内 Markdown 图片 |
 | 网址导航 | `source/box/nav/index.md` | 页面内 HTML + `source/box/nav/icons/` 图标 |
 | 关于 | `source/personal/about/index.md` | 页面内 HTML，样式在 `source/css/about-page.css` |
 | 旧时光（时间线） | `source/site/time/index.md` | `{% timeline %}` 标签 |
@@ -1213,8 +1211,6 @@ npx hexo deploy            # 按 _config.yml 的 deploy 段推送
 | `timeline` | `{% timeline 标题 %}` + `<!-- timeline 日期 -->` | 时间线 |
 | `btn` | `{% btn 链接, 文字, 图标, 选项 %}` | 按钮。选项：`color outline center block larger` |
 | `label` | `{% label 文字 颜色 %}` | 行内小标签 |
-| `gallery` | `{% gallery %}` … `{% endgallery %}` | 相册（带灯箱） |
-| `galleryGroup` | `{% galleryGroup '名称' '描述' '/链接' 封面图 %}` | 相册分组入口 |
 | `mermaid` | `{% mermaid %}graph LR; A-->B;{% endmermaid %}` | Mermaid 图表 |
 | `flink` | `{% flink %}` | 读取 `source/_data/link.yml` 渲染友人帐 |
 | `hideToggle` | `{% hideToggle 标题 %}内容{% endhideToggle %}` | 折叠块，另有 `hideInline` / `hideBlock` |

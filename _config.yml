@@ -163,7 +163,6 @@ algolia:
   fields:
     - content:strip:truncate,0,30000
     - excerpt:strip
-    - gallery
     - permalink
     - photos
     - slug

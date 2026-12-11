@@ -62,7 +62,6 @@
  *   1098  max-width: 1200px             .site-card 友链卡
  *   1103  max-width: 900px              .site-card 友链卡
  *   1108  max-width: 600px              .site-card 友链卡
- *   1133  max-width: 1000px             .gallery-group 相册分组
  *   1375  max-width: 768px              .pimgbox / .imgbox / .box / .bgbox 图墙
  *   1852  min-width: 600px              #nav 顶栏
  *   2418  min-width: 600px              .blog-slider 轮播
@@ -558,8 +557,7 @@ div#archive {
     .swf,
     .box,
     .pimgbox,
-    .magnet_link,
-    .gallery_link
+    .magnet_link
   ):hover {
   text-decoration: none;
   color: #fefefe;
@@ -1070,27 +1068,6 @@ h6::before {
 
 .site-card:hover .img {
   scale: 1.02 !important;
-}
-
-/* Gallery一行显示更多 + 整行居中 */
-#article-container .gallery-group-main {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px 16px;
-}
-#article-container figure.gallery-group {
-  float: none;
-  margin: 0;
-}
-.gallery-group {
-  width: calc(33% - 11px) !important;
-}
-/* 适应宽度不同的设备 */
-@media screen and (max-width: 1000px) {
-  .gallery-group {
-    width: calc(50% - 8px) !important;
-  }
 }
 
 /* 标题增强 */
@@ -3184,7 +3161,7 @@ i.fas.fa-cog.right_side {
 
 /* 图片圆角和边框 */
 .post-content img,
-#article-container:has(.fj-gallery, #gitZone, .about_page) img {
+#article-container:has(#gitZone, .about_page) img {
   border-radius: 12px;
   border: 0.5px solid #80808030;
 }

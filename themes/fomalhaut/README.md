@@ -12,7 +12,7 @@
 | `layout/` | Pug 模板：`index` / `post` / `page` / `archive` / `category` / `tag` + `includes/` 组件 |
 | `source/css/` | Stylus 样式；站点自定义样式在 `source/css/_custom/custom.css` |
 | `source/js/` | 主题脚本（`main.js` 等） |
-| `scripts/tag/` | 外挂标签：`note` `tabs` `timeline` `btn` `label` `gallery` `mermaid` `flink` `hideToggle` `inlineImg` |
+| `scripts/tag/` | 外挂标签：`note` `tabs` `timeline` `btn` `label` `mermaid` `flink` `hideToggle` `inlineImg` |
 | `scripts/filters/` | 构建期过滤器（图片懒加载、随机封面） |
 | `scripts/helpers/` | 模板助手函数（归档、分类、相关文章、echarts…） |
 | `scripts/events/` | 启动事件（版本横幅、CDN 预解析、404、评论初始化） |

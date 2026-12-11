@@ -10,7 +10,6 @@ menu:
     随便逛逛: javascript:randomPost(); || icon-zuji1 || faa-tada
   八宝箱 || icon-xiangzi || faa-tada || hide:
     八音盒: /life/music/ || icon-yinle || faa-tada
-    画廊: /box/gallery/ || icon-tubiaozhizuomoban || faa-tada
     天文馆: /box/astronomy/ || icon-wangyuanjing || faa-tada
     网址导航: /box/nav/ || icon-zhifengche || faa-tada
   社交 || icon-shejiaoxinxi || faa-tada || hide:
@@ -1432,8 +1431,6 @@ CDN:
     # click_heart:
     # ClickShowText:
     fontawesomeV6: /libs/fontawesome/css/all.min.css
-    # flickr_justified_gallery_js: https://cdn.staticfile.org/flickr-justified-gallery/2.1.2/fjGallery.min.js
-    # flickr_justified_gallery_css: https://cdn.staticfile.org/flickr-justified-gallery/2.1.2/fjGallery.min.css
     aplayer_css: /libs/aplayer/APlayer.min.css
     aplayer_js: /libs/aplayer/APlayer.min.js
     meting_js: https://npm.elemecdn.com/js-heo@1.0.12/metingjs/Meting.min.js

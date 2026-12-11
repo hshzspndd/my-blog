@@ -288,7 +288,7 @@ date: 2022-08-10 16:05:11
     <li>根目录 <code>_config.yml</code>：站点名、作者、描述、<code>url</code>、部署仓库，换成你自己的。</li>
     <li>根目录 <code>_config.fomalhaut.yml</code>：主题全部开关都在这里 —— 社交链接、头像、首页轮播、评论、统计、AI 助手、侧栏卡片，按注释改即可。</li>
     <li>主题本体在 <code>themes/fomalhaut/</code>，站点级自定义样式在 <code>source/css/</code>、自定义脚本在 <code>source/js/</code>；两者分离，升级主题不会冲掉你的改动。</li>
-    <li><code>source/_posts/</code> 放自己的文章；<code>source/</code> 下不需要的页面（画廊、朋友圈、网址导航……）直接删掉即可。</li>
+    <li><code>source/_posts/</code> 放自己的文章；<code>source/</code> 下不需要的页面（朋友圈、网址导航……）直接删掉即可。</li>
     <li>本页的样式在 <code>source/css/about-page.css</code>，想换版式改那一个文件就够。</li>
   </ol>
   <div class="ab2-coda">这份源码的全部意义，是让你少走一遍前人在美化博客路上踩过的坑。祝你搭站顺利 🍭</div>
