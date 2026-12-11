@@ -107,7 +107,7 @@ description: 网站统计看板：本站内容概览、51LA 实时访客数据�
   var statistic = document.getElementById('statistic')
   if (!statistic) return
   var updated = document.getElementById('census-updated')
-  var LA_ID = 'YOUR_51LA_ID'
+  var LA_ID = '3S6WbM3gyEbs5lab'
   if (!LA_ID || LA_ID === 'YOUR_51LA_ID') {
     statistic.setAttribute('data-state', 'error')
     if (updated) updated.textContent = '51LA 未配置，访客数据暂不显示'
