@@ -521,7 +521,7 @@ npx hexo clean && npx hexo generate && npx gulp
 | --- | --- |
 | `fomal.js` | 站点主引导（105 行）。定义全局 `window.__fomal`，控制台执行 `__fomal.check()` 可自检各模块是否加载成功 |
 | `modules/reading.js` | 阅读进度条 + FPS 检测（左下角那个 FPS 数字） |
-| `modules/nav.js` | 导航栏吸顶、首屏欢迎语、侧栏「欢迎信息」卡片（腾讯位置服务）、分享按钮、「随便逛逛」 |
+| `modules/nav.js` | 导航栏吸顶、首屏欢迎语、侧栏「欢迎信息」卡片（归属地、时间问候与随机祝福）、分享按钮、「随便逛逛」 |
 | `modules/console-art.js` | 控制台字符画与版权署名 |
 | `modules/effects.js` | 页面装饰特效：星空 / 表情放大（雪花已拆到 `modules/snow.js`） |
 | `modules/snow.js` | 雪花特效：两张预渲染雪片按大小 / 透明度 / 速度分层下落，厚度随视口 14–30px；深色 / 后台 / 手机 / 减少动态都暂停 |

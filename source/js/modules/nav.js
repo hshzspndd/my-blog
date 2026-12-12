@@ -7,7 +7,7 @@
  * ----------------------------------------------------------------------------
  * 包含的模块（括号内为拆分前在 fomal.js 里的行号）：
  *   · 导航栏显示标题（37-66）—— 滚动到正文后，顶栏中间淡入文章标题（原来只有站点名）
- *   · 欢迎信息（70-165）—— 首屏打字机欢迎语，按当前时间/节日换不同问候语；window.onload 触发
+ *   · 欢迎信息（70-165）—— 归属地、时间问候与随机祝福语；window.onload 触发
  *   · 随便逛逛（504-525）—— 右下角"随便逛逛"按钮，随机跳一篇文章
  *   · 分享按钮（1237-1267）—— 文章页分享：复制链接 / 调起系统分享面板
  * ----------------------------------------------------------------------------
@@ -17,7 +17,6 @@
  * 【本文件目录】共 8 个顶层声明（行号可能随后续编辑漂移，找不到就 Ctrl+F 搜函数名）
  *     37  tonav()
  *     55  scrollToTop()
- *     81  getDistance(e1, n1, e2, n2)
  *     98  showWelcomeLoading()
  *    107  showWelcome()
  *    168  randomPost()
@@ -69,11 +68,20 @@ function scrollToTop() {
 /* ------------------------------ 欢迎信息 ------------------------------ */
 /* 原 fomal.js 70-165 行，原样搬运，未改逻辑 */
 /* 欢迎信息 start */
-// 用腾讯位置服务按访客 IP 粗略定位（侧栏「欢迎信息」卡片）
-// ⚠️ 腾讯位置服务 WebService API Key；浏览器端可见，控制台已限制域名白名单，避免配额被盗用。
+// 侧栏欢迎信息只保留归属地、时间问候和随机祝福语；坐标仅留给日夜模式/日历卡估算日出日落，不展示 IP 与距离。
 var ipLoacation = null;
-const WELCOME_CACHE_KEY = 'blog-welcome-geo-v2';
+const WELCOME_CACHE_KEY = 'blog-welcome-geo-v3';
 const WELCOME_CACHE_TTL = 12 * 60 * 60 * 1000;
+const WELCOME_BLESSINGS = [
+  '愿你今天吃好喝好，烦恼绕道走 🍜',
+  '好运正在派送，请保持心情签收 ✨',
+  '慢慢来比较快，愿所求皆如愿 🌱',
+  '今天也要精神抖擞，代码不报错 🚀',
+  '保持热爱，奔赴下一场山海 🏔️',
+  '摸鱼可以，别摸掉自己的目标 🐟',
+  '祝你今天的运气像缓存命中一样快 ⚡',
+  '星光不问赶路人，愿你少走弯路 🌌'
+];
 const TENCENT_MAP_KEY = 'PP4BZ-2P6K7-BX6XT-PLQ4O-ZCBX6-7ZBFP';
 
 function readWelcomeCache() {
@@ -90,20 +98,38 @@ function saveWelcomeCache(data) {
   } catch (err) { }
 }
 
-function normalizeIp125(res) {
-  if (!res || !res.ip || !isFinite(Number(res.lat)) || !isFinite(Number(res.lon))) return null;
+function normalizeWelcomeGeo(ad, loc) {
+  const lat = Number(loc && loc.lat);
+  const lng = Number(loc && loc.lng);
+  if (!isFinite(lat) || !isFinite(lng)) return null;
   return {
     result: {
-      ip: String(res.ip),
-      location: { lat: Number(res.lat), lng: Number(res.lon) },
+      location: { lat: lat, lng: lng },
       ad_info: {
-        nation: String(res.country || ''),
-        province: String(res.regionName || ''),
-        city: String(res.city || ''),
-        district: String(res.district || '')
+        nation: String((ad && ad.nation) || ''),
+        province: String((ad && ad.province) || ''),
+        city: String((ad && ad.city) || ''),
+        district: String((ad && ad.district) || '')
       }
     }
   };
+}
+
+function normalizeTencentGeo(res) {
+  return normalizeWelcomeGeo(res && res.result && res.result.ad_info, res && res.result && res.result.location);
+}
+
+function normalizeIp125(res) {
+  return normalizeWelcomeGeo({
+    nation: res && res.country,
+    province: res && res.regionName,
+    city: res && res.city,
+    district: res && res.district
+  }, res && { lat: res.lat, lng: res.lon });
+}
+
+function randomWelcomeBlessing() {
+  return WELCOME_BLESSINGS[Math.floor(Math.random() * WELCOME_BLESSINGS.length)];
 }
 
 function useWelcomeGeo(data, fromCache) {
@@ -133,33 +159,15 @@ if (cachedWelcomeGeo) {
     data: { key: TENCENT_MAP_KEY, output: 'jsonp' },
     dataType: 'jsonp',
     success: function (res) {
-      if (res && res.status === 0 && res.result && res.result.location) {
-        useWelcomeGeo(res, false);
-      } else {
-        loadPublicGeoFallback();
-      }
+      const normalized = res && res.status === 0 ? normalizeTencentGeo(res) : null;
+      if (normalized) useWelcomeGeo(normalized, false);
+      else loadPublicGeoFallback();
     },
     error: loadPublicGeoFallback
   });
 } else {
   loadPublicGeoFallback();
 }
-function getDistance(e1, n1, e2, n2) {
-  const R = 6371
-  const { sin, cos, asin, PI, hypot } = Math
-  let getPoint = (e, n) => {
-    e *= PI / 180
-    n *= PI / 180
-    return { x: cos(n) * cos(e), y: cos(n) * sin(e), z: sin(n) }
-  }
-
-  let a = getPoint(e1, n1)
-  let b = getPoint(e2, n2)
-  let c = hypot(a.x - b.x, a.y - b.y, a.z - b.z)
-  let r = asin(c / 2) * 2 * R
-  return Math.round(r);
-}
-
 //还没拿到位置数据时先占个位：避免侧栏留一个空的蓝色盒子，也避免控制台报错
 function showWelcomeLoading() {
   try {
@@ -188,19 +196,14 @@ function showWelcomeFallback() {
 
 function showWelcome() {
 
-  //没有配置可用定位 Key 时，不发无效 JSONP，直接给静态时间问候
+  //定位不可用时，给静态时间问候
   if (!ipLoacation || !ipLoacation.result || !ipLoacation.result.location) {
     showWelcomeFallback();
     return;
   }
 
-  //站长所在地坐标（杭州 120.1663, 30.2943）。换成你自己的经纬度，或删掉 dist 与下面这句问候里的距离部分
-  let dist = getDistance(120.1663, 30.2943, ipLoacation.result.location.lng, ipLoacation.result.location.lat);
   let ad = ipLoacation.result.ad_info;
   let pos = ad.nation === "中国" ? [ad.province, ad.city, ad.district].filter(Boolean).join(" ") : ad.nation;
-  let ip = ipLoacation.result.ip;
-  //IPv6 动辄 30+ 字符且无空格，在每个冒号后插软换行点（<wbr>），让它能在冒号处断行而不撑破卡片
-  let ipHtml = String(ip).replace(/:/g, ":<wbr>");
 
   //根据本地时间切换问候语
   let timeChange;
@@ -212,11 +215,11 @@ function showWelcome() {
   else if (hour >= 18 && hour < 24) timeChange = "<span>晚上好</span>";
   else timeChange = "<span>夜深了</span>";
   let clock = String(hour).padStart(2, "0") + ":" + String(date.getMinutes()).padStart(2, "0");
+  let blessing = randomWelcomeBlessing();
 
   try {
-    //自定义文本和需要放的位置
     document.getElementById("welcome-info").innerHTML =
-      `<b><center>🎉 欢迎信息 🎉</center>来自 <span style="color:var(--blue-custom)">${pos}</span> 的访客，${timeChange}，现在是 <span style="color:var(--blue-custom)">${clock}</span>，你目前距站长约 <span style="color:var(--blue-custom)">${dist}</span> 公里，IP地址：<span style="color:var(--blue-custom)">${ipHtml}</span></b>`;
+      `<b><center>🎉 欢迎信息 🎉</center>来自 <span style="color:var(--blue-custom)">${pos}</span> 的访客，${timeChange}，现在是 <span style="color:var(--blue-custom)">${clock}</span>，<span style="color:var(--blue-custom)">${blessing}</span></b>`;
   } catch (err) {
     // console.log("Pjax无法获取#welcome-info元素🙄🙄🙄")
   }
