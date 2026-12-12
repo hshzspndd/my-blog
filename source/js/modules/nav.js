@@ -72,22 +72,78 @@ function scrollToTop() {
 // 用腾讯位置服务按访客 IP 粗略定位（侧栏「欢迎信息」卡片）
 // ⚠️ 腾讯位置服务 WebService API Key；浏览器端可见，控制台已限制域名白名单，避免配额被盗用。
 var ipLoacation = null;
+const WELCOME_CACHE_KEY = 'blog-welcome-geo';
+const WELCOME_CACHE_TTL = 12 * 60 * 60 * 1000;
 const TENCENT_MAP_KEY = 'PP4BZ-2P6K7-BX6XT-PLQ4O-ZCBX6-7ZBFP';
-if (TENCENT_MAP_KEY && !TENCENT_MAP_KEY.startsWith('YOUR_')) {
+
+function readWelcomeCache() {
+  try {
+    const cached = JSON.parse(localStorage.getItem(WELCOME_CACHE_KEY) || 'null');
+    if (cached && cached.data && Date.now() - cached.t < WELCOME_CACHE_TTL) return cached.data;
+  } catch (err) { }
+  return null;
+}
+
+function saveWelcomeCache(data) {
+  try {
+    localStorage.setItem(WELCOME_CACHE_KEY, JSON.stringify({ t: Date.now(), data: data }));
+  } catch (err) { }
+}
+
+function normalizeGeoJs(res) {
+  if (!res || !res.ip || !isFinite(Number(res.latitude)) || !isFinite(Number(res.longitude))) return null;
+  const isCn = res.country_code === 'CN' || res.country_code3 === 'CHN';
+  return {
+    result: {
+      ip: String(res.ip),
+      location: { lat: Number(res.latitude), lng: Number(res.longitude) },
+      ad_info: {
+        nation: isCn ? '中国' : String(res.country || ''),
+        province: String(res.region || ''),
+        city: String(res.city || ''),
+        district: ''
+      }
+    }
+  };
+}
+
+function useWelcomeGeo(data, fromCache) {
+  ipLoacation = data;
+  if (!fromCache) saveWelcomeCache(data);
+  showWelcome();
+}
+
+function loadGeoJsFallback() {
+  fetch('https://get.geojs.io/v1/ip/geo.json', { cache: 'no-store', headers: { Accept: 'application/json' } })
+    .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+    .then(function (data) {
+      const normalized = normalizeGeoJs(data);
+      if (normalized) useWelcomeGeo(normalized, false);
+      else showWelcomeFallback();
+    })
+    .catch(function () { showWelcomeFallback(); });
+}
+
+const cachedWelcomeGeo = readWelcomeCache();
+if (cachedWelcomeGeo) {
+  ipLoacation = cachedWelcomeGeo;
+} else if (TENCENT_MAP_KEY && !TENCENT_MAP_KEY.startsWith('YOUR_')) {
   $.ajax({
     type: 'get',
     url: 'https://apis.map.qq.com/ws/location/v1/ip',
-    data: {
-      key: TENCENT_MAP_KEY,
-      output: 'jsonp',
-    },
+    data: { key: TENCENT_MAP_KEY, output: 'jsonp' },
     dataType: 'jsonp',
     success: function (res) {
-      ipLoacation = res;
-      //数据回来后立刻渲染：接口慢于 window.onload 时，原先这段欢迎信息会一直空着
-      showWelcome();
-    }
+      if (res && res.status === 0 && res.result && res.result.location) {
+        useWelcomeGeo(res, false);
+      } else {
+        loadGeoJsFallback();
+      }
+    },
+    error: loadGeoJsFallback
   });
+} else {
+  loadGeoJsFallback();
 }
 function getDistance(e1, n1, e2, n2) {
   const R = 6371
