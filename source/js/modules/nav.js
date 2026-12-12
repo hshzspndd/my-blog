@@ -72,7 +72,7 @@ function scrollToTop() {
 // 用腾讯位置服务按访客 IP 粗略定位（侧栏「欢迎信息」卡片）
 // ⚠️ 腾讯位置服务 WebService API Key；浏览器端可见，控制台已限制域名白名单，避免配额被盗用。
 var ipLoacation = null;
-const WELCOME_CACHE_KEY = 'blog-welcome-geo';
+const WELCOME_CACHE_KEY = 'blog-welcome-geo-v2';
 const WELCOME_CACHE_TTL = 12 * 60 * 60 * 1000;
 const TENCENT_MAP_KEY = 'PP4BZ-2P6K7-BX6XT-PLQ4O-ZCBX6-7ZBFP';
 
@@ -90,18 +90,17 @@ function saveWelcomeCache(data) {
   } catch (err) { }
 }
 
-function normalizeGeoJs(res) {
-  if (!res || !res.ip || !isFinite(Number(res.latitude)) || !isFinite(Number(res.longitude))) return null;
-  const isCn = res.country_code === 'CN' || res.country_code3 === 'CHN';
+function normalizeIp125(res) {
+  if (!res || !res.ip || !isFinite(Number(res.lat)) || !isFinite(Number(res.lon))) return null;
   return {
     result: {
       ip: String(res.ip),
-      location: { lat: Number(res.latitude), lng: Number(res.longitude) },
+      location: { lat: Number(res.lat), lng: Number(res.lon) },
       ad_info: {
-        nation: isCn ? '中国' : String(res.country || ''),
-        province: String(res.region || ''),
+        nation: String(res.country || ''),
+        province: String(res.regionName || ''),
         city: String(res.city || ''),
-        district: ''
+        district: String(res.district || '')
       }
     }
   };
@@ -113,11 +112,11 @@ function useWelcomeGeo(data, fromCache) {
   showWelcome();
 }
 
-function loadGeoJsFallback() {
-  fetch('https://get.geojs.io/v1/ip/geo.json', { cache: 'no-store', headers: { Accept: 'application/json' } })
+function loadPublicGeoFallback() {
+  fetch('https://api.ip125.com/myip?lang=zh-CN', { cache: 'no-store', headers: { Accept: 'application/json' } })
     .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
     .then(function (data) {
-      const normalized = normalizeGeoJs(data);
+      const normalized = normalizeIp125(data);
       if (normalized) useWelcomeGeo(normalized, false);
       else showWelcomeFallback();
     })
@@ -137,13 +136,13 @@ if (cachedWelcomeGeo) {
       if (res && res.status === 0 && res.result && res.result.location) {
         useWelcomeGeo(res, false);
       } else {
-        loadGeoJsFallback();
+        loadPublicGeoFallback();
       }
     },
-    error: loadGeoJsFallback
+    error: loadPublicGeoFallback
   });
 } else {
-  loadGeoJsFallback();
+  loadPublicGeoFallback();
 }
 function getDistance(e1, n1, e2, n2) {
   const R = 6371
