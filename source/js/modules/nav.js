@@ -70,10 +70,9 @@ function scrollToTop() {
 /* 原 fomal.js 70-165 行，原样搬运，未改逻辑 */
 /* 欢迎信息 start */
 // 用腾讯位置服务按访客 IP 粗略定位（侧栏「欢迎信息」卡片）
-// ⚠️ 需要你自己的 Key：到 https://lbs.qq.com/ 申请「WebService API」Key，替换下面的 YOUR_TENCENT_MAP_KEY。
-//    Key 是明文下发到浏览器的，务必在控制台把它限制到你的域名，避免配额被盗用。
+// ⚠️ 腾讯位置服务 WebService API Key；浏览器端可见，控制台已限制域名白名单，避免配额被盗用。
 var ipLoacation = null;
-const TENCENT_MAP_KEY = 'YOUR_TENCENT_MAP_KEY';
+const TENCENT_MAP_KEY = 'PP4BZ-2P6K7-BX6XT-PLQ4O-ZCBX6-7ZBFP';
 if (TENCENT_MAP_KEY && !TENCENT_MAP_KEY.startsWith('YOUR_')) {
   $.ajax({
     type: 'get',
@@ -140,8 +139,8 @@ function showWelcome() {
     return;
   }
 
-  //站长所在地坐标（示例值：北京天安门 116.397428, 39.90923）。换成你自己的经纬度，或删掉 dist 与下面这句问候里的距离部分
-  let dist = getDistance(116.397428, 39.90923, ipLoacation.result.location.lng, ipLoacation.result.location.lat);
+  //站长所在地坐标（杭州 120.1663, 30.2943）。换成你自己的经纬度，或删掉 dist 与下面这句问候里的距离部分
+  let dist = getDistance(120.1663, 30.2943, ipLoacation.result.location.lng, ipLoacation.result.location.lat);
   let ad = ipLoacation.result.ad_info;
   let pos = ad.nation === "中国" ? [ad.province, ad.city, ad.district].filter(Boolean).join(" ") : ad.nation;
   let ip = ipLoacation.result.ip;
