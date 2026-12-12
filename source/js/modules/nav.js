@@ -149,6 +149,11 @@ function loadPublicGeoFallback() {
     .catch(function () { showWelcomeFallback(); });
 }
 
+try {
+  localStorage.removeItem('blog-welcome-geo');
+  localStorage.removeItem('blog-welcome-geo-v2');
+} catch (err) { }
+
 const cachedWelcomeGeo = readWelcomeCache();
 if (cachedWelcomeGeo) {
   ipLoacation = cachedWelcomeGeo;
