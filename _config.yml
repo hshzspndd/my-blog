@@ -283,6 +283,9 @@ magnet:
   type: categories
   devide: 3
   display:
+    - name: 算法合集
+      display_name: 算法合集
+      icon: 📏
     - name: 学习计划
       display_name: 学习计划
       icon: 📅
